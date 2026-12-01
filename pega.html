@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pega Case Manager Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f5f8fc; }
+  #stage {
+    position: absolute; left: 0; top: 0; width: 1919px; height: 910px;
+    transform-origin: 0 0; overflow: hidden;
+    font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; font-size: 11px; color: #222;
+    background: #f5f8fc; user-select: text;
+  }
+  .a { position: absolute; white-space: nowrap; }
+  .c { position: absolute; white-space: nowrap; transform: translateY(-50%); }
+  .b { font-weight: 700; }
+  .sb { font-weight: 600; }
+  .blue { color: #3a6fd6; }
+  svg { display: block; }
+
+  /* Sidebar */
+  #side { position: absolute; left: 0; top: 0; width: 240px; height: 910px; background: #ecf3fc; }
+  #side h1 { position: absolute; left: 20px; top: 14px; margin: 0; font-size: 18.5px; font-weight: 700; color: #1a1a1a; }
+  .nav { position: absolute; left: 0; width: 240px; height: 20px; }
+  .nav svg { position: absolute; left: 26px; top: 4px; }
+  .nav span { position: absolute; left: 52px; top: 50%; transform: translateY(-50%); font-size: 11.2px; color: #222; }
+  .grp { position: absolute; left: 6px; font-size: 9.5px; font-weight: 700; color: #1a1a1a; transform: translateY(-50%); }
+  .grp svg { display: inline-block; vertical-align: middle; margin-right: 4px; }
+  #sidebottom { position: absolute; left: 0; top: 847px; width: 240px; height: 63px; background: #d4d4d4; border-top: 1px solid #333; box-sizing: border-box; }
+  #search { position: absolute; left: 20px; top: 17px; width: 141px; height: 30px; background: #fff; border: 1px solid #c2c2c2; box-sizing: border-box; }
+
+  /* Header */
+  #head { position: absolute; left: 240px; top: 0; width: 1679px; height: 121px; background: #f6f8fb; border-bottom: 1px solid #c9ccd2; box-sizing: border-box; }
+  .tab { position: absolute; top: 2px; height: 27px; font-size: 7.4px; color: #666; }
+  .info { position: absolute; top: 35px; height: 25px; background: #fff; border: 1px solid #dfe2e6; box-sizing: border-box; }
+  .info .c { top: 50%; font-size: 11.4px; }
+  .info .sb { font-weight: 700; }
+  .badge { position: absolute; left: 386px; top: 76px; width: 150px; height: 11px; background: #6a2fb5; color: #fff; font-size: 7.8px; font-weight: 700; line-height: 11px; text-align: center; letter-spacing: .1px; }
+  .btn-outline { position: absolute; box-sizing: border-box; border: 1.5px solid #3a6fd6; background: #fff; color: #2e64c9; font-weight: 700; text-align: center; }
+
+  /* Content */
+  #content { position: absolute; left: 240px; top: 121px; width: 1679px; height: 729px; overflow: hidden; background: #f5f8fc; }
+  .box { position: absolute; box-sizing: border-box; }
+  .card { position: absolute; background: #fff; border: 1px solid #dcdcdc; box-sizing: border-box; }
+  .card h3 { position: absolute; margin: 0; font-size: 13.6px; font-weight: 700; color: #111; top: 21px; transform: translateY(-50%); white-space: nowrap; }
+  .rows { position: absolute; top: 50.3px; }
+  .row { height: 23.4px; display: flex; justify-content: space-between; align-items: center; font-size: 10.6px; color: #222; }
+  .row .v { text-align: right; }
+  .dash { display: inline-block; width: 21px; border-top: 1px solid #888; vertical-align: middle; }
+  .nej { color: #3a6fd6; }
+  .ja { color: #e5383b; }
+
+  /* Footer */
+  #foot { position: absolute; left: 240px; top: 850px; width: 1679px; height: 60px; background: #f4f7fb; border-top: 1px solid #d3d7dd; box-sizing: border-box; }
+
+  /* Tabs / view switching */
+  .tab.on { background: #f9fafb; }
+  .tab.off { background: #e9ebee; cursor: pointer; }
+  .tab.on .x { color: #999; }
+  .tab.off .x { color: #bbb; }
+  #view2, .v2only, #view3, .v3only { display: none; }
+  #stage.v2 #view2, #stage.v2 .v2only { display: block; }
+  #stage.v2 #content, #stage.v2 #foot, #stage.v2 #head > :not(.keep) { display: none; }
+  #stage.v2 #head { height: 30px; border-bottom: none; }
+  #stage.v3 #view2, #stage.v3 .v2only { display: none; }
+  #stage.v3 #view3, #stage.v3 .v3only { display: block; }
+
+  /* View 2 (medlem) */
+  #view2 { position: absolute; left: 240px; top: 30px; width: 1679px; height: 880px; overflow: hidden; background: #f5f8fc; font-size: 10.8px; }
+  .lnk { color: #2f6bd6; }
+  .sec { position: absolute; left: 49px; width: 1566px; background: #f0f1f3; border-left: 4px solid #111; box-sizing: border-box; }
+  .sec h2 { position: absolute; left: 16px; margin: 0; font-size: 13.6px; font-weight: 700; color: #111; transform: translateY(-50%); }
+  .tabbox { position: absolute; left: 17px; width: 1529px; background: #fff; border: 1px solid #dcdcdc; box-sizing: border-box; }
+  .strip { position: absolute; left: 0; top: 0; width: 100%; height: 38px; background: #f2f2f2; border-bottom: 1px solid #e2e2e2; box-sizing: border-box; }
+  .strip div { position: absolute; top: 0; height: 38px; line-height: 38px; text-align: center; font-weight: 700; font-size: 10.8px; color: #111; border-right: 1px solid #dedede; box-sizing: border-box; }
+  .strip div.act { background: #fff; height: 39px; }
+  .btn-sq { position: absolute; width: 141px; height: 28px; box-sizing: border-box; border: 1.5px solid #2e64c9; background: #fff; color: #2e64c9; font-weight: 700; font-size: 12px; line-height: 25px; text-align: center; }
+  .btn-sq svg { display: inline-block; vertical-align: -2px; margin-right: 12px; }
+  table.grid { position: absolute; left: 5px; border-collapse: collapse; table-layout: fixed; width: 1516px; font-size: 10.6px; }
+  table.grid th { background: #f2f2f2; font-weight: 700; text-align: left; padding: 0 0 0 9px; white-space: nowrap; border-top: 1px solid #dcdcdc; border-bottom: 1px solid #dcdcdc; color: #111; }
+  table.grid th:first-child { border-left: 1px solid #dcdcdc; }
+  table.grid th:last-child { border-right: 1px solid #dcdcdc; }
+  table.grid td { padding: 0 0 0 7px; border: 1px solid #dcdcdc; white-space: nowrap; overflow: hidden; color: #222; }
+  .fn { display: inline-block; vertical-align: -1px; margin-right: 1px; }
+  .sort { display: inline-block; vertical-align: 0; margin-left: 2px; }
+  .org, table.grid td.org { color: #f2944a; }
+
+  /* View 3 (adressuppgifter) */
+  #view3 { position: absolute; left: 240px; top: 30px; width: 1679px; height: 880px; overflow: hidden; background: #f5f8fc; font-size: 10.8px; }
+  .ib { position: absolute; top: 33px; height: 32px; background: #fff; border: 1px solid #d9dcdf; box-sizing: border-box; }
+  .ptab { position: absolute; top: 83px; height: 37px; line-height: 38px; text-align: center; font-weight: 700; font-size: 10.8px; color: #111; border-right: 1px solid #dedede; box-sizing: border-box; }
+  table.at { position: absolute; left: 41px; border-collapse: collapse; table-layout: fixed; width: 1595px; font-size: 10.6px; }
+  table.at th { background: #f3f3f3; font-weight: 600; text-align: left; padding: 0 0 0 7px; border: 1px solid #dcdcdc; border-left: none; border-right: none; white-space: nowrap; color: #111; }
+  table.at th:first-child { border-left: 1px solid #dcdcdc; }
+  table.at th:last-child { border-right: 1px solid #dcdcdc; }
+  table.at td { padding: 0 0 0 6px; border: 1px solid #dcdcdc; white-space: nowrap; overflow: hidden; color: #222; }
+  .pbox { position: absolute; background: #f3f3f3; border: 1px solid #c9c9c9; box-sizing: border-box; }
+  .add { position: absolute; color: #3a6fd6; font-size: 10.8px; transform: translateY(-50%); white-space: nowrap; }
+  .add svg { display: inline-block; vertical-align: -3px; margin-right: 6px; }
+  table.grid td.lnk { color: #2f6bd6; }
+
+  /* Ärendevy – nedre del (scrollbar) */
+  #content { overflow-x: hidden; overflow-y: auto; }
+  #content::-webkit-scrollbar, .v2s::-webkit-scrollbar { width: 13px; }
+  #content::-webkit-scrollbar-track, .v2s::-webkit-scrollbar-track { background: #f1f1f1; }
+  #content::-webkit-scrollbar-thumb, .v2s::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 6px; border: 2px solid #f1f1f1; }
+
+  /* Medlemsvy – scroll, menybar och Utbetalningar */
+  .v2s { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow-x: hidden; overflow-y: auto; }
+  .v2b { position: absolute; left: 0; top: 0; width: 100%; }
+  #v2per { top: 734px; }
+  #v2utb, #view2.utb #v2per, #view2:not(.uopen) #stUtb { display: none; }
+  #view2.utb #v2utb { display: block; }
+  .v2head { position: absolute; left: 0; top: 0; }
+  .stab { position: absolute; top: 127px; height: 31px; line-height: 31px; padding-left: 10px; box-sizing: border-box; font-size: 12px; color: #333; cursor: pointer; }
+  #view2:not(.utb) #stPer, #view2.utb #stUtb { background: #fff; color: #2f6bd6; border-left: 1px solid #dedede; border-right: 1px solid #dedede; border-bottom: 1.5px solid #2f6bd6; cursor: default; }
+  .sbtn { position: absolute; top: 832px; width: 37px; height: 37px; border-radius: 50%; background: #2a6ee0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .uframe { margin: 82px 0 0 12px; width: 1641px; box-sizing: border-box; background: #fff; border: 1px solid #d6d9dd; padding: 44px 5px 6px; }
+  .uinner { border: 1px solid #dedede; padding-bottom: 30px; }
+  .ubtn { width: 141px; height: 26px; background: #1f6dd6; color: #fff; font-weight: 700; font-size: 12px; line-height: 26px; text-align: center; cursor: pointer; }
+  .ubtn.a { height: 31px; line-height: 31px; }
+  .usec { position: relative; margin-left: 22px; width: 1581px; background: #fff; border: 1px solid #e3e3e3; border-left: 3px solid #d71a2a; box-sizing: border-box; }
+  .usec-h { position: relative; height: 50px; background: #fffaf1; border-bottom: 1px solid #e8e4da; }
+  .usec-h .pi { position: absolute; left: 31px; top: 15px; }
+  .usec-h h2 { position: absolute; left: 60px; top: 50%; margin: 0; transform: translateY(-50%); font-size: 14px; font-weight: 700; color: #111; letter-spacing: -.2px; white-space: nowrap; }
+  .usec-h .up { position: absolute; right: 27px; top: 21px; }
+  .usec-b { position: relative; font-size: 10.8px; }
+  .uin { position: absolute; width: 143px; height: 32px; box-sizing: border-box; background: #fff; border: 1px solid #c8c8c8; }
+  .uin span { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); color: #999; font-size: 10.6px; }
+  .uol { position: absolute; height: 32px; box-sizing: border-box; border: 1px solid #2e64c9; background: #fff; color: #2e64c9; font-size: 11px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+  .ub2 { padding: 76px 0 30px 31px; }
+  table.ut { width: 910px; border-collapse: collapse; table-layout: fixed; font-size: 10.6px; border: 1px solid #dcdcdc; }
+  table.ut > tbody > tr > th { height: 34px; background: #f2f2f2; font-weight: 600; color: #111; text-align: left; padding: 0 0 0 6px; white-space: nowrap; border-bottom: 1px solid #dcdcdc; }
+  table.ut > tbody > tr > td { height: 29px; padding: 0 0 0 5px; border: 1px solid #dcdcdc; white-space: nowrap; overflow: hidden; color: #222; }
+  table.ut > tbody > tr.alt > td { background: #f7f7f7; }
+  table.ut > tbody > tr > td.n { text-align: right; padding: 0 5px 0 0; }
+  table.ut > tbody > tr > td.uc { padding: 0; }
+  table.ut td.uc svg { margin: 0 auto; }
+  table.ut tr.um { cursor: pointer; }
+  table.ut tr.um.open svg.ch { transform: rotate(180deg); }
+  table.ut tr.ud { display: none; }
+  table.ut tr.ud.open { display: table-row; }
+  table.ut > tbody > tr > td.udc { height: auto; padding: 30px 0 34px 29px; background: #fff; border-left: none; border-right: none; }
+  /* kolumnbredder: hopfälld (som utb1.png) / utfälld (som utb.png) */
+  table.ut col:nth-child(1) { width: 21px; }  table.ut col:nth-child(2) { width: 111px; } table.ut col:nth-child(3) { width: 68px; }
+  table.ut col:nth-child(4) { width: 68px; }  table.ut col:nth-child(5) { width: 59px; }  table.ut col:nth-child(6) { width: 76px; }
+  table.ut col:nth-child(7) { width: 74px; }  table.ut col:nth-child(8) { width: 74px; }  table.ut col:nth-child(9) { width: 77px; }
+  table.ut col:nth-child(10) { width: 86px; } table.ut col:nth-child(11) { width: 87px; } table.ut col:nth-child(12) { width: 71px; }
+  table.ut col:nth-child(13) { width: 38px; }
+  table.ut.wide { width: 1363px; }
+  table.ut.wide col:nth-child(1) { width: 25px; }  table.ut.wide col:nth-child(2) { width: 160px; } table.ut.wide col:nth-child(3) { width: 110px; }
+  table.ut.wide col:nth-child(4) { width: 110px; } table.ut.wide col:nth-child(5) { width: 93px; }  table.ut.wide col:nth-child(6) { width: 112px; }
+  table.ut.wide col:nth-child(7) { width: 110px; } table.ut.wide col:nth-child(8) { width: 110px; } table.ut.wide col:nth-child(9) { width: 110px; }
+  table.ut.wide col:nth-child(10) { width: 122px; } table.ut.wide col:nth-child(11) { width: 138px; } table.ut.wide col:nth-child(12) { width: 110px; }
+  table.ut.wide col:nth-child(13) { width: 53px; }
+  table.ui { border-collapse: collapse; font-size: 10.6px; border: 1px solid #dcdcdc; }
+  table.ui th { height: 34px; background: #f2f2f2; font-weight: 600; color: #111; text-align: left; padding: 0 7px; white-space: nowrap; border-bottom: 1px solid #dcdcdc; }
+  table.ui td { height: 25px; padding: 0 5px; border: 1px solid #dcdcdc; white-space: nowrap; color: #222; background: #fff; }
+  table.ui td.n { text-align: right; }
+  /* Medlemsvy – ALF 24 - Utbetalning (som person.png) */
+  .skapa { position: absolute; color: #2f6bd6; font-size: 11px; transform: translateY(-50%); white-space: nowrap; }
+  .skapa svg { display: inline-block; vertical-align: -1px; margin-right: 4px; }
+  .fbtn { position: absolute; width: 142px; height: 26px; background: #1f6dd6; color: #fff; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .alf { position: absolute; left: 49px; width: 1567px; background: #fcf9e3; border-left: 4px solid #111; box-sizing: border-box; }
+  .alf-h { position: relative; height: 52px; background: #fffcf0; border-bottom: 1px solid #ece6cc; }
+  .alf-h .pi { position: absolute; left: 30px; top: 16px; }
+  .alf-h h2 { position: absolute; left: 60px; top: 50%; margin: 0; transform: translateY(-50%); font-size: 14px; font-weight: 700; color: #111; letter-spacing: -.2px; white-space: nowrap; }
+  .alf-h .up { position: absolute; right: 27px; top: 22px; }
+  .alf-b { display: flex; align-items: flex-start; gap: 10px; padding: 28px 0 28px 30px; }
+  .kort { position: relative; flex: none; width: 240px; background: #fff; border: 1px solid #dcdcdc; box-sizing: border-box; padding: 49px 7px 0; font-size: 10.6px; }
+  .kort h3 { position: absolute; left: 30px; top: 22px; margin: 0; transform: translateY(-50%); font-size: 11px; font-weight: 700; color: #111; white-space: nowrap; }
+  .kr { display: flex; justify-content: space-between; align-items: flex-start; padding: 3px 0; line-height: 19px; color: #222; }
+  .kr .k { width: 100px; }
+  .kr .dash { margin-top: 9px; }
+  .klnk { display: block; line-height: 24px; padding-left: 2px; font-weight: 700; color: #2e64c9; white-space: nowrap; cursor: pointer; }
+  .klnk svg { display: inline-block; vertical-align: -2px; margin-left: 3px; }
+  #lower { position: absolute; left: 35px; top: 890px; width: 1595px; padding-bottom: 40px; font-size: 10.6px; color: #222; }
+  .cols { display: flex; justify-content: space-between; align-items: flex-start; }
+  .cols > div { width: 782px; }
+  .pnl { position: relative; background: #fff; border: 1px solid #cdd0d4; box-sizing: border-box; }
+  .pnl-h { position: relative; height: 31px; line-height: 31px; padding-left: 29px; background: #f1f2f3; font-weight: 700; font-size: 10.8px; color: #111; }
+  .pnl > .pnl-h.tg { cursor: pointer; }
+  .pnl:not(.closed) > .pnl-h { border-bottom: 1px solid #d9dcdf; }
+  .pnl.closed > .pnl-b { display: none; }
+  .chv { position: absolute; left: 7px; top: 12px; transition: transform .15s; }
+  .pnl:not(.closed) > .pnl-h .chv, tr.xrow.open .chv { transform: rotate(180deg); }
+  .rb { position: absolute; right: 6px; top: 6px; width: 19px; height: 19px; border-radius: 50%; background: #d3121b; color: #fff; font-size: 10px; font-weight: 700; line-height: 19px; text-align: center; }
+  .rb.o { background: #fff; color: #111; border: 1px solid #111; box-sizing: border-box; line-height: 17px; font-weight: 400; }
+  .hl { position: absolute; right: 12px; top: 0; font-weight: 400; color: #2e64c9; cursor: pointer; }
+  .hl svg { display: inline-block; vertical-align: -2px; margin-right: 5px; }
+  table.pt { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 10.6px; }
+  table.pt th { text-align: left; font-weight: 600; color: #111; white-space: nowrap; padding: 0 0 0 9px; border-bottom: 1px solid #d9dcdf; }
+  table.pt td { padding: 0 0 0 6px; border: 1px solid #e1e3e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  table.pt tr > td:first-child { border-left: none; }
+  table.pt tr > td:last-child { border-right: none; }
+  table.pt tr:last-child > td { border-bottom: none; }
+  table.pt td.ic { padding: 0; }
+  table.pt td.ic svg { margin: 0 auto; }
+  table.pt td.ic svg.chv { position: static; }
+  tr.xrow { cursor: pointer; }
+  tr.xrow.open > td { background: #f2f2f2; }
+  tr.xrow.open > td:first-child { background: #fff; }
+  tr.xdet { display: none; }
+  tr.xdet.open { display: table-row; }
+  table.pt td.xd { padding: 36px 30px 10px; background: #fdfce9; border-left: none; border-right: none; white-space: normal; cursor: default; }
+  .lfoot { display: flex; height: 23px; align-items: center; color: #2e64c9; border-top: 1px solid #d9dcdf; }
+  .lfoot span { position: relative; padding-left: 20px; }
+  .lfoot svg { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+
+  /* Expanderad handling: Individuppgifter */
+  .notbox { position: relative; height: 50px; background: #f2f2f2; border: 1px solid #c9c9c9; box-sizing: border-box; }
+  .notbox b { position: absolute; left: 8px; top: 11px; font-size: 10.8px; color: #111; }
+  .notbox .dash { position: absolute; left: 9px; top: 35px; }
+  .btn-dis { position: absolute; right: 8px; top: 11px; width: 141px; height: 26px; background: #b7d0f3; color: #fff; font-weight: 700; font-size: 12px; line-height: 26px; text-align: center; }
+  .infobar { position: relative; height: 35px; margin-top: 16px; background: #fff; border: 1px solid #cfd2d6; box-sizing: border-box; line-height: 33px; padding-left: 35px; font-weight: 700; font-size: 10.8px; color: #111; }
+  .infobar .chv { top: 14px; }
+  .orig { display: flex; align-items: center; height: 26px; margin-top: 22px; }
+  .orig b { font-size: 10.8px; color: #111; margin-right: 16px; }
+  .orig .lnk { margin-right: 17px; cursor: pointer; }
+  .btn-pr { display: flex; align-items: center; justify-content: center; gap: 7px; width: 142px; height: 26px; background: #1f6dd6; color: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .doc { margin-top: 23px; background: #fff; border: 1px solid #d3d3d3; padding: 16px 19px 14px; }
+  .meta { background: #f3f4f3; }
+  .meta div { position: relative; height: 28px; line-height: 28px; padding-left: 7px; border-bottom: 1px solid #e3e5e3; font-size: 11px; }
+  .meta div:last-child { border-bottom: none; }
+  .meta span { position: absolute; left: 735px; font-weight: 700; color: #111; }
+  .doc h4 { margin: 9px 0 13px; font-size: 17.5px; font-weight: 700; color: #111; }
+  .ivbox { background: #f2f2f2; border: 1px solid #c8c8c8; padding: 15px 15px 20px; }
+  .ivcard { background: #fff; border: 1px solid #c8c8c8; padding: 20px 22px 22px; }
+  .ivcard h5 { margin: 0 0 8px; font-size: 13.6px; font-weight: 700; color: #111; }
+  .ivcard div { position: relative; height: 22px; line-height: 22px; border-bottom: 1px solid #e9e9e9; font-size: 11px; }
+  .ivcard span { position: absolute; left: 480px; font-weight: 700; color: #111; }
+  /* Varje rubrik/värde är ett eget block så att kopierad text får en rad per värde (kod följd av belopp) */
+  .orgh { display: flex; gap: .26em; margin: 27px 0 7px; font-weight: 700; font-size: 11.5px; color: #111; }
+  .per { display: grid; grid-template-columns: 289px 1fr auto; background: #fff; border: 1px solid #cfcfcf; padding: 9px 12px 9px 8px; margin-bottom: 6px; line-height: 19px; }
+  .per .p1 { display: flex; grid-column: 1; }
+  .per .p1 b { margin-right: 9px; color: #111; }
+  .per .p2 { grid-column: 2; }
+  .per .p3 { grid-column: 3; text-align: right; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Ikoner -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-f" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></symbol>
+    <symbol id="i-cd" viewBox="0 0 10 7"><path d="M1 1l4 4 4-4" fill="none" stroke="#333" stroke-width="1.2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 13 9"><path d="M.5 4.5C2 1.8 4 .5 6.5.5s4.5 1.3 6 4c-1.5 2.7-3.5 4-6 4s-4.5-1.3-6-4z" fill="#2e64c9"/><circle cx="6.5" cy="4.5" r="2.1" fill="#fff"/><circle cx="6.5" cy="4.5" r="1.1" fill="#2e64c9"/></symbol>
+    <symbol id="i-ed" viewBox="0 0 14 13"><path d="M6 2H1.5v10h10V7.5" fill="none" stroke="#2e64c9" stroke-width="1.4"/><path d="M5.3 8.4l.5-2.2L11.2.8l1.7 1.7-5.4 5.4z" fill="#2e64c9"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10.2" fill="#fff" stroke="#2e64c9" stroke-width="1.2"/><circle cx="11" cy="6.6" r="1.25" fill="#2e64c9"/><circle cx="11" cy="11" r="1.25" fill="#2e64c9"/><circle cx="11" cy="15.4" r="1.25" fill="#2e64c9"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 10 12"><path d="M7.3 4.3 3.9 7.7a1.2 1.2 0 0 1-1.7-1.7l4.1-4.1a2.2 2.2 0 0 1 3.1 3.1L5 9.4a3.2 3.2 0 0 1-4.5-4.5L4 1.4" fill="none" stroke="#a9b6cc" stroke-width="1"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 16 19"><path d="M1 .5h10l4.5 4.5v13.5H1z" fill="#fff" stroke="#111"/><path d="M11 .5V5h4.5" fill="none" stroke="#111"/><path d="M4 15.6c1.6-1 3.1-4.2 3.5-8 .2-2 1.5-1.6 1.1.4-.6 3 1.1 5.4 3.4 5.9 1 .3.8 1.3-.3 1.1-2.5-.4-5.4.2-7.1 1.3-1.2.7-1.7-.1-.6-.7z" fill="none" stroke="#111" stroke-width=".9"/></symbol>
+  </svg>
+
+  <!-- ===== Sidebar ===== -->
+  <div id="side">
+    <h1>Våra sidor</h1>
+    <svg class="a" style="left:212px;top:16px" width="13" height="12" viewBox="0 0 13 12"><path d="M6 1 1.5 6 6 11M11.5 1 7 6l4.5 5" fill="none" stroke="#222" stroke-width="1.6"/></svg>
+
+    <div class="nav" style="top:70px"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 2.5l1 1 1.5-2M1 6.5l1 1 1.5-2M5 2.5h7M5 6.5h7M5 10.5h7M1.5 10.5h1.5" fill="none" stroke="#444" stroke-width="1"/></svg><span>Översikt</span></div>
+    <div class="nav" style="top:108px"><svg width="13" height="12" viewBox="0 0 13 12"><path d="M1.5 9.5a5 5 0 1 1 10 0z" fill="none" stroke="#444" stroke-width="1"/><path d="M6.5 8l2-3" stroke="#444" stroke-width="1"/><circle cx="6.5" cy="8" r=".9" fill="#444"/></svg><span>Mitt arbete</span></div>
+    <div class="nav" style="top:145px"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2.5" y="1.5" width="7" height="10" fill="none" stroke="#444"/><rect x="4.5" y=".5" width="3" height="2" fill="#444"/><path d="M4 6h4M4 8h4" stroke="#444"/></svg><span>A-kassans ärendelista</span></div>
+    <div class="nav" style="top:183px"><svg width="13" height="12" viewBox="0 0 13 12"><path d="M1 5 6.5 1 12 5v6H1z M1 5l5.5 4L12 5" fill="none" stroke="#444"/></svg><span>A-kassans meddelanden</span></div>
+    <div class="nav" style="top:220px"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="3" y="1" width="6" height="3" fill="#222"/><rect x="1" y="4" width="10" height="5" rx="1" fill="#222"/><rect x="3" y="7" width="6" height="4" fill="#fff" stroke="#222"/></svg><span>Brevlista</span></div>
+    <div class="nav" style="top:258px"><svg width="13" height="12" viewBox="0 0 13 12"><rect x="1" y="1.5" width="11" height="9" fill="none" stroke="#444"/><path d="M3 4h1M5 4h5M3 6h1M5 6h5M3 8h1M5 8h5" stroke="#444"/></svg><span>Loggen</span></div>
+    <div class="nav" style="top:295px"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1" width="8" height="10" rx="1" fill="#444"/><rect x="3.3" y="2.3" width="5.4" height="2.2" fill="#fff"/><path d="M3.5 6.5h1M5.5 6.5h1M7.5 6.5h1M3.5 8.5h1M5.5 8.5h1M7.5 8.5h1" stroke="#fff"/></svg><span>Beräkna</span></div>
+    <div class="nav" style="top:333px"><svg width="13" height="12" viewBox="0 0 13 12"><rect x="1" y="2" width="11" height="8" fill="none" stroke="#444"/><circle cx="4.5" cy="5" r="1.3" fill="#444"/><path d="M2.7 8.3a1.8 1.8 0 0 1 3.6 0" fill="#444"/><path d="M7.5 4.5h3M7.5 6.5h3M9 3v3" stroke="#444" stroke-width=".9"/></svg><span>Individuppgift medlem</span></div>
+    <div class="nav" style="top:370px"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 1h5l2.5 2.5V11h-7.5z" fill="none" stroke="#444"/><path d="M4.5 5.5l3 3.5M7.5 5.5l-3 3.5" stroke="#444"/></svg><span>Exporterade rapporter</span></div>
+
+    <div class="grp" style="top:420px"><svg width="10" height="7" viewBox="0 0 10 7"><path d="M1 1l4 4 4-4" fill="none" stroke="#333" stroke-width="1.2"/></svg>Stjärnmärkta</div>
+    <div class="grp" style="top:440px"><svg width="10" height="7" viewBox="0 0 10 7"><path d="M1 1l4 4 4-4" fill="none" stroke="#333" stroke-width="1.2"/></svg>Senaste</div>
+
+    <div id="sidebottom">
+      <div id="search"><span class="c v2only" style="left:5px;top:14px;font-size:10.8px;color:#222">691112</span><span class="c v3only" style="left:5px;top:14px;font-size:10.8px;color:#222">691112223455</span></div>
+      <svg class="a" style="left:179px;top:26px" width="11" height="11" viewBox="0 0 11 11"><circle cx="4.5" cy="4.5" r="3.5" fill="none" stroke="#333" stroke-width="1.3"/><path d="M7 7l3 3" stroke="#333" stroke-width="1.4"/></svg>
+    </div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <div id="head">
+    <!-- Tabs -->
+    <div class="tab keep" style="left:32px;width:65px;background:#e4e6ea"><span class="c" style="left:11px;top:13px">MITT ARBETE</span></div>
+    <div class="a keep" style="left:95px;top:0;width:200px;height:3px;background:#2e6fd6"></div>
+    <div class="tab keep on" id="tabA" style="left:97px;top:3px;height:26px;width:103px">
+      <svg class="a" style="left:12px;top:6px" width="15" height="12" viewBox="0 0 15 12"><rect x=".5" y="2.5" width="14" height="9" fill="none" stroke="#777"/><path d="M5 2.5V.8h5v1.7M.5 6.5h14" fill="none" stroke="#777"/><rect x="4" y="5.5" width="1.5" height="2" fill="#777"/><rect x="9.5" y="5.5" width="1.5" height="2" fill="#777"/></svg>
+      <span class="c" style="left:32px;top:13px">691112223334</span>
+      <span class="c x" style="left:91px;top:13px;font-size:10px">×</span>
+    </div>
+    <div class="tab keep off" id="tabB" style="left:200px;top:3px;height:26px;width:95px">
+      <span class="c" style="left:19px;top:13px">199503152398</span>
+      <span class="c x" style="left:79px;top:13px;font-size:10px">×</span>
+    </div>
+
+    <!-- Steps -->
+    <svg class="a" style="left:31px;top:43px" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#d8dbe0"/><path d="M5 9.3l2.6 2.6L13 6.5" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+    <span class="c blue" style="left:53px;top:52px;font-size:11px">Samla information</span>
+    <svg class="a" style="left:153px;top:43px" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#d8dbe0"/><path d="M5 9.3l2.6 2.6L13 6.5" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+    <span class="c blue" style="left:176px;top:52px;font-size:11px">Bereda</span>
+    <svg class="a" style="left:217px;top:43px" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#d8dbe0"/><path d="M5 9.3l2.6 2.6L13 6.5" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+    <span class="c blue" style="left:239px;top:52px;font-size:11px">Utreda</span>
+    <div class="a" style="left:278px;top:44px;width:17px;height:17px;border-radius:50%;background:#1b2850;color:#fff;font-size:10px;font-weight:600;text-align:center;line-height:17px">4</div>
+    <span class="c b blue" style="left:301px;top:52px;font-size:11px">Domstolsbeslut</span>
+    <span class="c" style="left:414px;top:52px;font-size:11px;color:#cddaf0">Registrera</span>
+    <span class="c" style="left:493px;top:52px;font-size:11px;color:#cddaf0">Förmedla</span>
+
+    <!-- Title -->
+    <span class="c b" style="left:30px;top:82px;font-size:11.3px;color:#1a1a1a">Överklagan Utredning Månadsansökan ALF24</span>
+    <span class="c" style="left:295px;top:82px;font-size:11px;color:#8d929a">(691112223334)</span>
+    <div class="badge">LIGGER HOS FÖRVALTNINGSRÄTTEN</div>
+
+    <!-- Breadcrumbs -->
+    <span class="c" style="left:31px;top:107px;font-size:7.9px;color:#4a78c6">...sansökan ALF24 (691112223112)</span>
+    <span class="c" style="left:171px;top:107px;font-size:11px;font-weight:700;color:#333">›</span>
+    <span class="c" style="left:187px;top:107px;font-size:7.9px;color:#4a78c6">...sansökan ALF24 (691112223187)</span>
+
+    <!-- Top right -->
+    <svg class="a keep" style="left:1573px;top:8px" width="9" height="7" viewBox="0 0 9 7"><path d="M0 0h9L4.5 7z" fill="#555"/></svg>
+    <svg class="a keep" style="left:1631px;top:10px" width="14" height="15" viewBox="0 0 14 15"><path d="M7 1.5a4 4 0 0 1 4 4v3.5l1.5 2.5h-11L3 9V5.5a4 4 0 0 1 4-4z" fill="none" stroke="#666" stroke-width="1.1"/><path d="M5.5 12.5a1.5 1.5 0 0 0 3 0" fill="none" stroke="#666"/></svg>
+    <div class="a keep" style="left:1637px;top:5px;width:13px;height:11px;border-radius:6px;background:#e5383b;color:#fff;font-size:7px;font-weight:700;text-align:center;line-height:11px">77</div>
+    <div class="a keep" style="left:1653px;top:7px;width:21px;height:21px;border-radius:50%;background:#3b4350;color:#fff;font-size:8.5px;font-weight:600;text-align:center;line-height:21px">AL</div>
+    <div class="a keep" style="left:1654px;top:23px;width:5px;height:5px;border-radius:50%;background:#2fb344"></div>
+
+    <!-- Info bar -->
+    <div class="info" style="left:869px;width:36px">
+      <svg class="a" style="left:9px;top:5px" width="18" height="14" viewBox="0 0 18 14"><circle cx="6" cy="4" r="3" fill="none" stroke="#333" stroke-width="1.2"/><path d="M1 13a5 5 0 0 1 10 0z" fill="none" stroke="#333" stroke-width="1.2"/><path d="M13 3.5a2.5 2.5 0 1 1 .2 3.4M12.4 2.2l.6 1.6 1.5-.6" fill="none" stroke="#333" stroke-width="1"/></svg>
+    </div>
+    <div class="info" style="left:904px;width:230px">
+      <span class="c" style="left:8px">Namn:</span>
+      <span class="c sb blue" id="nameLink" style="left:45px;cursor:pointer">Daniel Larsson</span>
+    </div>
+    <div class="info" style="left:1133px;width:199px">
+      <span class="c" style="left:8px;font-size:11px">Personnummer: <span class="b">199503152398</span></span>
+      <svg class="a" style="left:176px;top:6px" width="11" height="12" viewBox="0 0 11 12"><rect x="3" y=".5" width="7" height="8" fill="none" stroke="#333"/><path d="M1 3.5v8h7" fill="none" stroke="#333"/></svg>
+    </div>
+    <div class="info" style="left:1331px;width:103px">
+      <span class="c" style="left:9px">Medlem <span class="b">Ja / Nej</span></span>
+    </div>
+    <div class="info" style="left:1433px;width:92px">
+      <span class="c" style="left:9px">Mina Sidor <span class="b">Ja</span></span>
+    </div>
+    <div class="info" style="left:1524px;width:126px">
+      <span class="c sb blue" style="left:9px">Aktiva ärenden</span>
+      <svg class="a" style="left:104px;top:5px" width="13" height="13" viewBox="0 0 13 13"><path d="M10.5 7.5v4.5h-9.5v-9.5h4.5" fill="none" stroke="#2e64c9" stroke-width="1.3"/><path d="M7.5 1h4.5v4.5M12 1 6 7" fill="none" stroke="#2e64c9" stroke-width="1.3"/></svg>
+    </div>
+
+    <!-- Second row -->
+    <span class="c b" style="left:772px;top:82px">Överklagan Nivå:</span>
+    <span class="c" style="left:880px;top:82px;color:#333">1</span>
+    <div class="a" style="left:891px;top:75px;width:13px;height:13px;border-radius:50%;background:#111;color:#fff;font-size:10px;font-weight:700;text-align:center;line-height:13px">?</div>
+
+    <span class="c b" style="left:1148px;top:82px">Ägare:</span>
+    <span class="c" style="left:1195px;top:82px">AL</span>
+    <svg class="a" style="left:1212px;top:75px" width="16" height="12" viewBox="0 0 16 12"><path d="M1 4.5V3h11.5M10 .5l2.5 2.5L10 5.5M15 7.5V9H3.5M6 6.5 3.5 9 6 11.5" fill="none" stroke="#2e64c9" stroke-width="1.4"/></svg>
+    <span class="c b" style="left:1238px;top:82px">Kategori:</span>
+    <span class="c" style="left:1300px;top:82px">Uppehåll</span>
+    <span class="c b" style="left:1349px;top:82px">Kompetens:</span>
+    <span class="c" style="left:1427px;top:82px">BAS</span>
+    <svg class="a" style="left:1457px;top:74px" width="12" height="15" viewBox="0 0 12 15"><path d="M1 1h6.5L11 4.5V14H1z" fill="none" stroke="#2e64c9" stroke-width="1.2"/><path d="M6 6v5M3.8 8.8 6 11l2.2-2.2" fill="none" stroke="#2e64c9" stroke-width="1.2"/></svg>
+    <svg class="a" style="left:1477px;top:74px" width="10" height="14" viewBox="0 0 10 14"><path d="M5 13.5V1.5M1 5.5l4-4 4 4" fill="none" stroke="#2e64c9" stroke-width="1.6"/></svg>
+    <div class="btn-outline" style="left:1508px;top:71px;width:141px;height:20px;font-size:12.5px;line-height:17px">Verktyg</div>
+    <svg class="a" style="left:1617px;top:76px" width="11" height="7" viewBox="0 0 11 7"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="#2e64c9" stroke-width="1.4"/></svg>
+  </div>
+
+  <!-- ===== Content ===== -->
+  <div id="content">
+    <!-- Info banner -->
+    <div class="box" style="left:35px;top:39px;width:1593px;height:39px;background:#e8f1fc;border:1px solid #d6e2f1"></div>
+    <div class="box" style="left:35px;top:39px;width:47px;height:39px;background:#2f73e3"></div>
+    <svg class="a" style="left:49px;top:45px" width="19" height="26" viewBox="0 0 19 26"><path d="M9.5 1.5a7.5 7.5 0 0 0-4.6 13.4c.9.8 1.4 1.8 1.4 3v1h6.4v-1c0-1.2.5-2.2 1.4-3A7.5 7.5 0 0 0 9.5 1.5z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M6.3 21.5h6.4M7 24h5" stroke="#fff" stroke-width="1.6"/></svg>
+    <span class="c b" style="left:109px;top:58px;font-size:12px;color:#111">Paketera handlingar. Använd verktyget Slå ihop handlingar, spara PDF lokalt för att skicka till domstol.</span>
+
+    <!-- Ärendenotering -->
+    <div class="box" style="left:35px;top:94px;width:1593px;height:94px;background:#fefaf0;border:1px solid #e9e4d8"></div>
+    <span class="c b" style="left:50px;top:117px;font-size:10.8px">Ärendenotering (Not)</span>
+    <div class="box" style="left:50px;top:128px;width:1562px;height:32px;background:#fff;border:1px solid #cfd2d6"></div>
+    <span class="c" style="left:57px;top:139px;font-size:10.8px">ÖK MA juli 2026 -</span>
+    <span class="c" style="left:51px;top:168px;font-size:9.8px;color:#333">Du har 26 tecken kvar.</span>
+
+    <!-- Verkställ -->
+    <div class="box" style="left:35px;top:192px;width:1593px;height:54px;background:#fff;border:1px solid #dcdfe3"></div>
+    <span class="c b" style="left:50px;top:218px;font-size:10.8px">Verkställ domstolsbeslut/Kammarätt/HFD</span>
+    <div class="box" style="left:302px;top:210px;width:16px;height:16px;border-radius:50%;border:1px solid #555;background:#fff"></div>
+    <span class="c" style="left:326px;top:219px;font-size:10.8px">Ja</span>
+    <div class="box" style="left:344px;top:210px;width:16px;height:16px;border-radius:50%;border:1px solid #555;background:#fff"></div>
+    <span class="c" style="left:368px;top:219px;font-size:10.8px">Nej</span>
+
+    <!-- Översikt section -->
+    <div class="box" style="left:35px;top:261px;width:1593px;height:600px;background:#fdfbe7;border-left:4px solid #e8a73e"></div>
+    <div class="box" style="left:39px;top:261px;width:1589px;height:50px;background:#fffcf3"></div>
+    <svg class="a" style="left:67px;top:276px" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.8" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="10" cy="8" r="3.2" fill="none" stroke="#111" stroke-width="1.6"/><path d="M4.3 16.3a6.5 6.5 0 0 1 11.4 0" fill="none" stroke="#111" stroke-width="1.6"/></svg>
+    <span class="c b" style="left:98px;top:285px;font-size:14px;color:#111">Översikt</span>
+    <span class="c b" style="left:226px;top:287px;font-size:12px;color:#111">2026-07</span>
+    <span class="c" style="left:1130px;top:286px;font-size:10.8px">Senast uppdaterad 2026-10-06 kl 07:26 av <span class="b">Anna</span></span>
+    <span class="c b" style="left:1381px;top:286px;font-size:10.8px">Lindqvist</span>
+    <div class="btn-outline" style="left:1449px;top:272px;width:141px;height:29px;border-radius:15px;font-size:11px;line-height:26px">
+      <svg style="display:inline-block;vertical-align:-1px;margin-right:2px" width="10" height="10" viewBox="0 0 10 10"><path d="M8.5 4A3.7 3.7 0 0 0 1.6 3M1.5 6a3.7 3.7 0 0 0 6.9 1" fill="none" stroke="#2e64c9" stroke-width="1.4"/><path d="M1 .8v2.7h2.7M9 9.2V6.5H6.3" fill="none" stroke="#2e64c9" stroke-width="1.3"/></svg>Uppdatera
+    </div>
+    <svg class="a" style="left:1597px;top:282px" width="11" height="7" viewBox="0 0 11 7"><path d="M1 6l4.5-4.5L10 6" fill="none" stroke="#2e64c9" stroke-width="1.5"/></svg>
+
+    <!-- Period -->
+    <div class="card" style="left:65px;top:346px;width:496px;height:500px">
+      <h3 style="left:10px">Period</h3>
+      <div class="rows" style="left:8px;width:479px">
+        <div class="row"><span>Typ av period</span><span class="v">ALF</span></div>
+        <div class="row"><span>Status</span><span class="v">ALF</span></div>
+        <div class="row"><span>Beviljad fr.o.m.</span><span class="v">2026-07-01</span></div>
+        <div class="row"><span>Beviljad t.o.m.</span><span class="v"><span class="dash"></span></span></div>
+        <div class="row"><span>Inkomstvillkorstyp</span><span class="v">Huvudregel</span></div>
+        <div class="row"><span>Inkomstsvillkordatum</span><span class="v">2026-06-30</span></div>
+        <div class="row"><span>Tilldelade ersättningsdagar</span><span class="v blue">100 dagar</span></div>
+        <div class="row"><span>Karenskrav</span><span class="v">0 av 2 dagar</span></div>
+        <div class="row"><span>Förbrukade ersättningsdagar</span><span class="v">17 dagar</span></div>
+        <div class="row"><span>Kvarvarande ersättningsdagar</span><span class="v">83 dagar</span></div>
+        <div class="row"><span>Fastställd månadsinkomst</span><span class="v">11 391 kr</span></div>
+        <div class="row"><span>EGI</span><span class="v">11 391 kr</span></div>
+        <div class="row"><span>Nuvarande ersättningsnivå</span><span class="v blue">N1 60%</span></div>
+        <div class="row"><span>Deltidsmånader</span><span class="v">0 av 14 månader</span></div>
+      </div>
+    </div>
+
+    <!-- Information från Arbetsförmedlingen -->
+    <div class="card" style="left:591px;top:346px;width:481px;height:108px">
+      <h3 style="left:10px">Information från Arbetsförmedlingen</h3>
+      <div class="rows" style="left:8px;width:465px">
+        <div class="row"><span>Påanmälan</span><span class="v blue">2026-07-20</span></div>
+        <div class="row"><span>Avanmälan</span><span class="v blue">2026-05-13</span></div>
+      </div>
+    </div>
+
+    <!-- Medlemskap -->
+    <div class="card" style="left:591px;top:490px;width:481px;height:155px">
+      <h3 style="left:10px">Medlemskap</h3>
+      <div class="rows" style="left:8px;width:465px">
+        <div class="row"><span>Ursprungligt inträde</span><span class="v blue">2025-12-01</span></div>
+        <div class="row"><span>Inträde</span><span class="v blue">2025-12-01</span></div>
+        <div class="row"><span>Utträde</span><span class="v"><span class="dash"></span></span></div>
+        <div class="row"><span>Utträdesorsak</span><span class="v"><span class="dash"></span></span></div>
+      </div>
+    </div>
+
+    <!-- Månadsansökningar -->
+    <div class="card" style="left:591px;top:680px;width:481px;height:166px">
+      <h3 style="left:10px;top:22px">Månadsansökningar</h3>
+    </div>
+
+    <!-- Uppgifter om medlem -->
+    <div class="card" style="left:1102px;top:346px;width:497px;height:500px">
+      <h3 style="left:10px">Uppgifter om medlem
+        <svg style="display:inline-block;vertical-align:-1px;margin-left:5px" width="11" height="11" viewBox="0 0 11 11"><circle cx="5.5" cy="5.5" r="5.5" fill="#777"/><circle cx="5.5" cy="3" r=".9" fill="#fff"/><path d="M5.5 4.8v3.7" stroke="#fff" stroke-width="1.5"/></svg>
+      </h3>
+      <div class="rows" style="left:8px;width:478px">
+        <div class="row"><span>Avdrag</span><span class="v nej">Nej</span></div>
+        <div class="row"><span>Avslag</span><span class="v ja">Ja</span></div>
+        <div class="row"><span>Avstängning</span><span class="v nej">Nej</span></div>
+        <div class="row"><span>Bisyssla</span><span class="v nej">Nej</span></div>
+        <div class="row"><span>Ersättningsspärrar</span><span class="v nej">Nej</span></div>
+        <div class="row"><span>Fullmakt</span><span class="v nej">Nej</span></div>
+        <div class="row"><span>Företag</span><span class="v nej">Nej</span></div>
+        <div class="row"><span>Förtroendeuppdrag</span><span class="v nej">Nej</span></div>
+        <div class="row"><span>Förväntad inkomst</span><span class="v nej">Nej</span></div>
+        <div class="row"><span>Förväntat hinder</span><span class="v nej">Nej</span></div>
+        <div class="row"><span>Jämkning</span><span class="v nej">Nej</span></div>
+        <div class="row"><span>Pension/Ersättning från annan</span><span class="v nej">Nej</span></div>
+        <div class="row"><span>Program</span><span class="v nej">Nej</span></div>
+        <div class="row"><span>Samtycke</span><span class="v nej">Nej</span></div>
+      </div>
+    </div>
+
+    <div id="lower">
+      <div class="cols">
+        <div>
+          <!-- Jag har gjort -->
+          <div class="pnl closed" style="margin-top:11px">
+            <div class="pnl-h"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg>Jag har gjort<div class="rb o">0</div></div>
+          </div>
+
+          <!-- Beslutet innehåller paragrafer -->
+          <div class="pnl" style="margin-top:45px">
+            <div class="pnl-h tg"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg>Beslutet innehåller paragrafer<div class="rb">2</div></div>
+            <div class="pnl-b">
+              <table class="pt">
+                <colgroup><col style="width:210px"><col style="width:165px"><col style="width:202px"><col></colgroup>
+                <tr style="height:35px"><th style="padding-left:8px">Arbetsvy</th><th style="padding-left:8px">Paragraf</th><th style="padding-left:8px">Tillagd av</th><th style="padding-left:8px">Tillagd den</th></tr>
+                <tr style="height:23px"><td>Beräkning</td><td>5:2</td><td></td><td>2026-04-13</td></tr>
+                <tr style="height:23px"><td>Beräkning</td><td>5:4</td><td>Anna Lindqvist</td><td>2026-04-13</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- Åtgärder -->
+          <div class="pnl">
+            <div class="pnl-h tg"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg>Åtgärder</div>
+            <div class="pnl-b">
+              <table class="pt">
+                <colgroup><col style="width:62px"><col style="width:216px"><col style="width:89px"><col style="width:117px"><col style="width:113px"><col style="width:72px"><col></colgroup>
+                <tr style="height:42px"><th></th><th style="padding-left:8px">Åtgärd</th><th style="padding-left:8px">Vecka / Månad</th><th style="padding-left:8px">Skapat</th><th style="padding-left:8px">Hanterad</th><th style="padding-left:8px">Bevdat</th><th style="padding-left:8px">Bevtext</th></tr>
+                <tr style="height:39px"><td colspan="7" style="background:#e9f9fb;text-align:center;padding:0">
+                  <svg style="display:inline-block;vertical-align:-4px;margin-right:6px" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#111"/><path d="M4.3 8.3l2.5 2.5 4.9-5" fill="none" stroke="#fff" stroke-width="1.8"/></svg>Ingen
+                </td></tr>
+              </table>
+              <div class="lfoot">
+                <span style="margin-left:9px;width:205px"><svg width="15" height="10"><use href="#i-eye"/></svg>Visa hanterade åtgärder</span>
+                <span style="padding-left:18px"><svg width="13" height="13" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#111"/><circle cx="8" cy="4.3" r="1.3" fill="#fff"/><path d="M8 7v5.5" stroke="#fff" stroke-width="2.2"/></svg>Ska åtgärden hanteras nu eller senare?</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Anslagstavla -->
+          <div class="pnl" style="margin-top:31px">
+            <div class="pnl-h tg"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg>Anslagstavla<div class="rb">1</div></div>
+            <div class="pnl-b" style="height:91px;background:#fdf3f6">
+              <div style="position:relative;height:46px;background:#fceef1">
+                <svg class="a" style="left:29px;top:15px" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#2e64c9"/><circle cx="8" cy="4.3" r="1.3" fill="#fff"/><path d="M8 7v5.5" stroke="#fff" stroke-width="2.2"/></svg>
+                <span class="c" style="left:56px;top:23px;font-size:11px">2026-04-13</span>
+                <span class="c" style="left:131px;top:23px;font-size:11px">2026-04-13: Anna Lindqvist: Uppfyller inget ..</span>
+                <svg class="a" style="left:734px;top:21px" width="20" height="5" viewBox="0 0 20 5"><circle cx="2.5" cy="2.5" r="2.2" fill="#2e64c9"/><circle cx="10" cy="2.5" r="2.2" fill="#2e64c9"/><circle cx="17.5" cy="2.5" r="2.2" fill="#2e64c9"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Handlingar -->
+      <div class="pnl" style="margin-top:30px">
+        <div class="pnl-h tg"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg>Handlingar
+          <span class="hl"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M5 7a2.5 2.5 0 0 0 3.5 0l2-2A2.5 2.5 0 0 0 7 1.5l-1 1M7 5a2.5 2.5 0 0 0-3.5 0l-2 2A2.5 2.5 0 0 0 5 10.5l1-1" fill="none" stroke="#2e64c9" stroke-width="1.4"/></svg>Länka flera handlingar</span>
+        </div>
+        <div class="pnl-b">
+          <table class="pt">
+            <colgroup><col style="width:33px"><col style="width:30px"><col style="width:29px"><col style="width:101px"><col style="width:147px"><col style="width:41px"><col style="width:43px"><col style="width:96px"><col style="width:384px"><col style="width:134px"><col style="width:41px"><col style="width:69px"><col style="width:117px"><col style="width:66px"><col style="width:131px"><col style="width:98px"><col></colgroup>
+            <tr style="height:37px">
+              <th></th><th></th><th></th>
+              <th style="padding-left:6px">ID</th>
+              <th style="padding-left:10px"><svg class="fn" width="8" height="9"><use href="#i-f"/></svg>Ankomstdatum</th>
+              <th></th><th></th>
+              <th style="padding-left:10px"><svg class="fn" width="8" height="9"><use href="#i-f"/></svg>Handling</th>
+              <th style="padding-left:10px"><svg class="fn" width="8" height="9"><use href="#i-f"/></svg>Not</th>
+              <th style="padding-left:10px"><svg class="fn" width="8" height="9"><use href="#i-f"/></svg>Bilagor</th>
+              <th style="padding-left:10px"><svg class="fn" width="8" height="9"><use href="#i-f"/></svg><svg class="fn" style="margin-left:2px" width="10" height="12"><use href="#i-clip"/></svg></th>
+              <th style="padding-left:10px"><svg class="fn" width="8" height="9"><use href="#i-f"/></svg>Detaljer</th>
+              <th style="padding-left:10px"><svg class="fn" width="8" height="9"><use href="#i-f"/></svg>Kompetens</th>
+              <th style="padding-left:10px"><svg class="fn" width="8" height="9"><use href="#i-f"/></svg>Status</th>
+              <th></th>
+              <th style="padding-left:8px">Validering</th>
+              <th></th>
+            </tr>
+            <tr class="xrow" id="iuRow2" style="height:46px">
+              <td class="ic"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg></td>
+              <td class="ic"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5.5l3.2 3L11 1.5" fill="none" stroke="#4caf50" stroke-width="2"/></svg></td>
+              <td></td><td>691112223647</td><td>2026-12-01</td>
+              <td class="ic"><svg width="13" height="9"><use href="#i-eye"/></svg></td><td class="ic"><svg width="14" height="13"><use href="#i-ed"/></svg></td>
+              <td>Individuppgifter</td><td>Ersättningsperioden</td><td></td><td>1</td><td></td><td></td><td>Extraherad</td><td></td><td></td>
+              <td class="ic"><svg width="22" height="22"><use href="#i-dots"/></svg></td>
+            </tr>
+            <tr class="xdet" id="iuDet2">
+              <td colspan="17" class="xd">
+                <div class="notbox"><b>Not</b><span class="dash"></span><div class="btn-dis">Spara</div></div>
+                <div class="infobar"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg>Öppna info</div>
+                <div class="orig">
+                  <b>Originalhandling:</b><span class="lnk">Visa XML</span>
+                  <div class="btn-pr">Skriv ut<svg width="14" height="13" viewBox="0 0 14 13"><path d="M3.5 4.5V1h7v3.5" fill="none" stroke="#fff" stroke-width="1.4"/><rect x=".7" y="4.5" width="12.6" height="5.5" rx="1" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="3.5" y="8" width="7" height="4.3" fill="#1f6dd6" stroke="#fff" stroke-width="1.4"/></svg></div>
+                </div>
+                <div class="doc">
+                  <div class="meta">
+                    <div>Personnummer:<span>199503152398</span></div>
+                    <div>ID:<span>691112223647</span></div>
+                    <div>Inskickat:<span>2026-12-01 09:41</span></div>
+                  </div>
+                  <h4>Individuppgifter</h4>
+                  <div class="ivbox">
+                    <div class="ivcard">
+                      <h5>Individuppgifter</h5>
+                      <div>Personnummer<span>199503152398</span></div>
+                      <div>Period Fr o m<span>202601</span></div>
+                      <div>Period t o m<span>202611</span></div>
+                    </div>
+
+                    <div class="orgh"><span>Org nr:</span><span>556123-4567 (Byggservice Väst AB)</span></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202601</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">14200</div></div>
+
+                    <div class="orgh"><span>Org nr:</span><span>556234-5678 (Lager &amp; Logistik AB)</span></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202604</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">8400</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202605</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">12600</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202606</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">6300</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202607</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">5000</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202608</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">3000</div></div>
+
+                    <div class="orgh"><span>Org nr:</span><span>556345-6789 (Omsorgsgruppen AB)</span></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202608</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">10000</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202609</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">15500</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202610</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">19200</div></div>
+                    <div class="per" style="margin-bottom:0"><div class="p1"><b>Period</b><span>202611</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">27500</div></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr style="height:47px">
+              <td class="ic"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg></td><td></td><td></td><td></td><td>2026-04-13</td>
+              <td class="ic"><svg width="13" height="9"><use href="#i-eye"/></svg></td><td class="ic"><svg width="14" height="13"><use href="#i-ed"/></svg></td>
+              <td>CSN</td><td></td><td></td><td></td><td></td><td></td><td>Extraherad</td><td></td><td></td>
+              <td class="ic"><svg width="22" height="22"><use href="#i-dots"/></svg></td>
+            </tr>
+            <tr style="height:47px;background:#fafafa">
+              <td class="ic"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg></td><td></td><td></td><td>691112223298</td><td>2026-04-13</td>
+              <td class="ic"><svg width="13" height="9"><use href="#i-eye"/></svg></td><td class="ic"><svg width="14" height="13"><use href="#i-ed"/></svg></td>
+              <td>Lefi</td><td></td><td></td><td></td><td></td><td></td><td>Extraherad</td><td></td><td></td>
+              <td class="ic"><svg width="22" height="22"><use href="#i-dots"/></svg></td>
+            </tr>
+            <tr class="xrow" id="iuRow" style="height:46px">
+              <td class="ic"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg></td>
+              <td class="ic"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5.5l3.2 3L11 1.5" fill="none" stroke="#4caf50" stroke-width="2"/></svg></td>
+              <td></td><td>691112223520</td><td>2026-04-08</td>
+              <td class="ic"><svg width="13" height="9"><use href="#i-eye"/></svg></td><td class="ic"><svg width="14" height="13"><use href="#i-ed"/></svg></td>
+              <td>Individuppgifter</td><td>Ramtiden</td><td></td><td>1</td><td></td><td></td><td>Extraherad</td><td></td><td></td>
+              <td class="ic"><svg width="22" height="22"><use href="#i-dots"/></svg></td>
+            </tr>
+            <tr class="xdet" id="iuDet">
+              <td colspan="17" class="xd">
+                <div class="notbox"><b>Not</b><span class="dash"></span><div class="btn-dis">Spara</div></div>
+                <div class="infobar"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg>Öppna info</div>
+                <div class="orig">
+                  <b>Originalhandling:</b><span class="lnk">Visa XML</span>
+                  <div class="btn-pr">Skriv ut<svg width="14" height="13" viewBox="0 0 14 13"><path d="M3.5 4.5V1h7v3.5" fill="none" stroke="#fff" stroke-width="1.4"/><rect x=".7" y="4.5" width="12.6" height="5.5" rx="1" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="3.5" y="8" width="7" height="4.3" fill="#1f6dd6" stroke="#fff" stroke-width="1.4"/></svg></div>
+                </div>
+                <div class="doc">
+                  <div class="meta">
+                    <div>Personnummer:<span>199503152398</span></div>
+                    <div>ID:<span>691112223520</span></div>
+                    <div>Inskickat:<span>2026-04-08 14:13</span></div>
+                  </div>
+                  <h4>Individuppgifter</h4>
+                  <div class="ivbox">
+                    <div class="ivcard">
+                      <h5>Individuppgifter</h5>
+                      <div>Personnummer<span>199503152398</span></div>
+                      <div>Period Fr o m<span>202201</span></div>
+                      <div>Period t o m<span>202601</span></div>
+                    </div>
+
+                    <div class="orgh"><span>Org nr:</span><span>556789-0123 (Larssons Bygg AB)</span></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202301</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">18450</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202302</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">21300</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202304</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">9800</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202305</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">24150</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202307</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">12600</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202308</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">19900</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202310</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">7450</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202312</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">22800</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202402</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">15300</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202403</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">26400</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202406</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">11200</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202409</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">17850</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202411</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">8900</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202501</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">20500</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202504</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">13750</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202506</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">23100</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202509</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">6200</div></div>
+
+                    <div class="orgh"><span>Org nr:</span><span>556123-4567 (Byggservice Väst AB)</span></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202507</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">9300</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202508</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">16800</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202509</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">12450</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202510</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">21900</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202511</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">7650</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202512</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">18300</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202601</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">14200</div></div>
+
+                    <div class="orgh"><span>Org nr:</span><span>556456-7890 (Kvarnby Måleri AB)</span></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202403</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">4800</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202405</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">7350</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202406</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">2900</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202409</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">11200</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202412</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">5600</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202502</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">8750</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202505</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">3400</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202507</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">6900</div></div>
+
+                    <div class="orgh"><span>Org nr:</span><span>556567-8901 (Ekdahls Fastighetsservice AB)</span></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202201</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">6400</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202203</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">11850</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202204</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">3200</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202206</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">15700</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202207</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">8950</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202209</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">4300</div></div>
+                    <div class="per"><div class="p1"><b>Period</b><span>202211</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">12600</div></div>
+                    <div class="per" style="margin-bottom:0"><div class="p1"><b>Period</b><span>202212</span></div><div class="p2">011 - Kontant bruttolön m.m.</div><div class="p3">7100</div></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr style="height:47px;background:#fafafa">
+              <td class="ic"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg></td><td></td><td></td><td>691112222914</td><td>2026-01-17</td>
+              <td class="ic"><svg width="13" height="9"><use href="#i-eye"/></svg></td><td class="ic"><svg width="14" height="13"><use href="#i-ed"/></svg></td>
+              <td>Ansökan om ersättning</td><td>söker fr 260117</td><td></td><td></td><td></td><td></td><td>Extraherad</td><td></td><td></td>
+              <td class="ic"><svg width="22" height="22"><use href="#i-dots"/></svg></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Brev/Beslut/Kommunicering -->
+      <div class="pnl" style="margin-top:17px">
+        <div class="pnl-h tg"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg>Brev/Beslut/Kommunicering</div>
+        <div class="pnl-b">
+          <table class="pt">
+            <colgroup><col style="width:35px"><col style="width:209px"><col style="width:318px"><col style="width:310px"><col style="width:136px"><col style="width:217px"><col style="width:109px"><col style="width:141px"><col style="width:85px"><col></colgroup>
+            <tr style="height:41px">
+              <th></th>
+              <th style="padding-left:8px"><svg class="fn" width="8" height="9"><use href="#i-f"/></svg>Ankomstdatum</th>
+              <th style="padding-left:7px">Handling</th>
+              <th style="padding-left:9px"><svg class="fn" width="8" height="9"><use href="#i-f"/></svg>Ärende ID</th>
+              <th style="padding-left:15px"><svg class="fn" width="10" height="12"><use href="#i-clip"/></svg></th>
+              <th style="padding-left:10px"><svg class="fn" width="8" height="9"><use href="#i-f"/></svg>Bilagor</th>
+              <th style="padding-left:8px">Utskriftsstatus</th>
+              <th style="padding-left:8px">Brev läst</th>
+              <th></th><th></th>
+            </tr>
+            <tr style="height:37px">
+              <td class="ic"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg></td>
+              <td>2026-04-13</td><td>Brev</td><td>691112223076</td><td>1</td><td>Information_Beräkning.pdf</td>
+              <td style="text-align:center;padding:0">Skickat</td><td>2026-04-13</td>
+              <td class="ic"><svg width="13" height="9"><use href="#i-eye"/></svg></td>
+              <td class="ic"><svg width="22" height="22"><use href="#i-dots"/></svg></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Historik -->
+      <div class="pnl closed" style="margin-top:15px">
+        <div class="pnl-h"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg>Historik</div>
+      </div>
+
+      <!-- Bilagor -->
+      <div class="pnl closed" style="margin-top:30px">
+        <div class="pnl-h"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg>Bilagor</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== View 2: medlem 199503152398 ===== -->
+  <div id="view2">
+   <div class="v2s" id="v2s">
+   <!-- Personvy -->
+   <div class="v2b" id="v2per">
+    <div class="box" style="left:12px;top:-652px;width:1641px;height:1552px;background:#fff;border-left:1px solid #d6dade;border-right:1px solid #d6dade"></div>
+    <div class="box" style="left:18px;top:-607px;width:1629px;height:1507px;border:1px solid #e3e6ea;border-bottom:none"></div>
+
+    <!-- ALF 24 - Utbetalning (som person.png; koordinater relativt scrollytan) -->
+    <div class="box" style="left:0;top:-734px;width:100%">
+      <span class="skapa" style="left:57px;top:207px"><svg width="11" height="11" viewBox="0 0 11 11"><path d="M5.5 0v11M0 5.5h11" stroke="#2f6bd6" stroke-width="1.2"/></svg>Skapa nytt ärende</span>
+      <div class="fbtn" style="left:1317px;top:194px"><svg width="13" height="12" viewBox="0 0 14 13"><path d="M12 5.2A5.2 5.2 0 0 0 2.6 3.4M2 7.8a5.2 5.2 0 0 0 9.4 1.8" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M1.6.6v3.6h3.6M12.4 12.4V8.8H8.8" fill="none" stroke="#fff" stroke-width="1.7"/></svg>Uppdatera</div>
+      <div class="fbtn" style="left:1469px;top:194px">Till ärendelistan</div>
+
+      <div class="alf" style="top:271px">
+        <div class="alf-h">
+          <svg class="pi" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.8" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="10" cy="8" r="3.2" fill="none" stroke="#111" stroke-width="1.6"/><path d="M4.3 16.3a6.5 6.5 0 0 1 11.4 0" fill="none" stroke="#111" stroke-width="1.6"/></svg>
+          <h2>ALF 24 - Utbetalning</h2>
+          <svg class="up" width="11" height="7" viewBox="0 0 11 7"><path d="M1 6l4.5-4.5L10 6" fill="none" stroke="#2e64c9" stroke-width="1.5"/></svg>
+        </div>
+        <div class="alf-b">
+          <div class="kort" style="width:250px;height:150px">
+            <h3>Senast utbetalda dag</h3>
+            <div class="kr"><span class="k">Senast utbetalda månad</span><span>2026-04</span></div>
+            <div class="kr"><span class="k">Senast utbetalda dag</span><span>2026-04-30</span></div>
+          </div>
+          <div class="kort" style="height:322px">
+            <h3>Senaste utbetalningen</h3>
+            <div class="kr"><span class="k">Utbetalningsdatum</span><span>2026-05-28</span></div>
+            <div class="kr"><span class="k">Brutto</span><span>937,00 kr</span></div>
+            <div class="kr"><span class="k">Pension/Ersättning från annan</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Skatt</span><span>214,00 kr</span></div>
+            <div class="kr"><span class="k">Övriga avdrag</span><span>600,00 kr</span></div>
+            <div class="kr"><span class="k">Netto</span><span>123,00 kr</span></div>
+            <div class="kr"><span class="k">Antal dagar</span><span>3 dagar</span></div>
+            <div class="kr"><span class="k">Månader</span><span>2026-04</span></div>
+            <span class="klnk" style="margin-top:-2px">Översikt över ersättning<svg width="13" height="13" viewBox="0 0 13 13"><path d="M10.5 7.5v4.5h-9.5v-9.5h4.5" fill="none" stroke="#7aa3e6" stroke-width="1.1"/><path d="M7.5 1h4.5v4.5M12 1 6 7" fill="none" stroke="#7aa3e6" stroke-width="1.1"/></svg></span>
+            <span class="klnk" id="allUtb">Alla utbetalningar &gt;&gt;</span>
+          </div>
+          <div class="kort" style="height:298px">
+            <h3>Kommande utbetalning</h3>
+            <div class="kr"><span class="k">Utbetalningsdatum</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Brutto</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Pension/Ersättning från annan</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Skatt</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Övriga avdrag</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Netto</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Antal dagar</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Månader</span><span class="dash"></span></div>
+          </div>
+          <div class="kort" style="height:298px">
+            <h3>Preliminär utbetalning</h3>
+            <div class="kr"><span class="k">Utbetalningsdatum</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Brutto</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Pension/Ersättning från annan</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Skatt</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Övriga avdrag</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Netto</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Antal dagar</span><span class="dash"></span></div>
+            <div class="kr"><span class="k">Månader</span><span class="dash"></span></div>
+          </div>
+          <div class="kort" style="height:150px">
+            <h3>Senaste månadsansökan</h3>
+            <div class="kr"><span class="k">Senaste månadsansökan</span><span>2026-04</span></div>
+            <span class="klnk" style="margin-top:20px">Alla månadsansökningar&gt;&gt;</span>
+          </div>
+          <div class="kort" style="height:133px">
+            <h3>Avan/Påan</h3>
+            <div class="kr"><span class="k">Påan</span><span>2026-09-16</span></div>
+            <div class="kr"><span class="k">Avan</span><span>2026-08-03</span></div>
+            <span class="klnk" style="margin-top:3px;padding-left:5px">Historik &gt;&gt;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personuppgifter (övre panel) -->
+    <div class="box" style="left:49px;top:-10px;width:1566px;height:280px;background:#f3f3f3;border:1px solid #cfcfcf"></div>
+    <span class="c" style="left:72px;top:14px">Födelsedatum</span>
+    <span class="c" style="left:72px;top:60px">Förnamn</span>
+    <span class="c" style="left:72px;top:83px">Efternamn</span>
+    <span class="c" style="left:72px;top:105px">Telefonnummer</span>
+    <span class="c" style="left:72px;top:128px">E-post</span>
+    <span class="c" style="left:72px;top:173px">Mina Sidor</span>
+    <span class="c" style="left:72px;top:202px">Valda notifieringsvägar</span>
+    <span class="c" style="left:72px;top:224px">Senast inloggad</span>
+    <span class="c lnk" id="addrLink" style="left:74px;top:247px;text-decoration:underline;cursor:pointer">Adressuppgifter &gt;&gt;</span>
+
+    <span class="c" style="left:460px;top:14px">1995-03-15</span>
+    <div class="a" style="left:459px;top:165px;width:42px;height:21px;border-radius:11px;background:#45a945"></div>
+    <div class="a" style="left:481px;top:166px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.3)"></div>
+    <span class="c" style="left:460px;top:201px">E-post</span>
+    <span class="c" style="left:460px;top:223px">2026-10-08</span>
+
+    <span class="c" style="left:832px;top:15px">Medlem/Icke-ansluten här</span>
+    <span class="c" style="left:832px;top:38px">Utträde:</span>
+    <span class="c" style="left:832px;top:60px">Utträdesorsak</span>
+    <span class="c lnk" style="left:834px;top:98px">Medlemskap &gt;&gt;</span>
+    <span class="c" style="left:832px;top:121px">Org/Verksamhetskategori 1</span>
+    <span class="c" style="left:832px;top:159px">Barn</span>
+    <span class="c" style="left:832px;top:182px">Barnomsorg</span>
+    <span class="c" style="left:832px;top:204px">Uppgift lämnad</span>
+
+    <span class="c" style="left:1220px;top:14px">2025-12-01</span>
+    <span class="a dash" style="left:1220px;top:38px;width:21px"></span>
+    <span class="a dash" style="left:1220px;top:60px;width:21px"></span>
+    <span class="c" style="left:1220px;top:120px">112</span>
+    <span class="a dash" style="left:1220px;top:182px;width:21px"></span>
+
+    <!-- Ärenden -->
+    <div class="sec" style="top:286px;height:260px">
+      <h2 style="top:24px">Ärenden</h2>
+      <div class="tabbox" style="top:66px;height:177px">
+        <div class="strip">
+          <div class="act" style="left:0;width:94px">Aktiva</div>
+          <div style="left:94px;width:113px">Avslutade</div>
+          <div style="left:207px;width:115px">Borttagna</div>
+          <div style="left:322px;width:80px">Alla</div>
+        </div>
+        <span class="c" style="left:5px;top:70px">Visar 1 aktiva ärenden</span>
+        <div class="btn-sq" style="left:1380px;top:48px"><svg width="14" height="13" viewBox="0 0 14 13"><path d="M12 5.2A5.2 5.2 0 0 0 2.6 3.4M2 7.8a5.2 5.2 0 0 0 9.4 1.8" fill="none" stroke="#2e64c9" stroke-width="1.8"/><path d="M1.6.6v3.6h3.6M12.4 12.4V8.8H8.8" fill="none" stroke="#2e64c9" stroke-width="1.7"/></svg>Uppdatera</div>
+        <table class="grid" style="top:95px">
+          <colgroup><col style="width:91px"><col style="width:189px"><col style="width:88px"><col style="width:184px"><col style="width:123px"><col style="width:67px"><col style="width:173px"><col style="width:105px"><col style="width:106px"><col style="width:69px"><col style="width:117px"><col style="width:121px"><col style="width:83px"></colgroup>
+          <tr style="height:36px">
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Ärende ID</th>
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Ärendetyp</th>
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Prövn</th>
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Not</th>
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Skapat<svg class="sort" width="7" height="10" viewBox="0 0 7 10"><path d="M3.5 0 7 4H0zM0 6h7l-3.5 4z" fill="#f2a043"/></svg></th>
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Åtg</th>
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Ägare</th>
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Status</th>
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Steg</th>
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Handl</th>
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Kompetens</th>
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Uppdaterat<svg class="sort" width="7" height="10" viewBox="0 0 7 10"><path d="M3.5 0 7 4H0zM0 6h7l-3.5 4z" fill="#f2a043"/></svg></th>
+            <th><svg class="fn" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Kategori</th>
+          </tr>
+          <tr style="height:39px">
+            <td class="lnk">691112223401</td><td>Utredningsärende ALF24</td><td></td><td></td><td>2026-10-06 07:37</td><td>1</td><td>Ej fördelat ärenden</td><td class="org">Invänta slutdatum</td><td>Bereda</td><td></td><td>Studier</td><td>2026-10-06 07:37</td><td>Uppehåll</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Månadsansökningar -->
+    <div class="sec" style="top:563px;height:273px">
+      <h2 style="top:24px">Månadsansökningar</h2>
+      <div class="tabbox" style="top:66px;height:189px">
+        <div class="strip">
+          <div class="act" style="left:0;width:94px">Aktiva</div>
+          <div style="left:94px;width:113px">Avslutade</div>
+          <div style="left:207px;width:115px">Borttagna</div>
+          <div style="left:322px;width:80px">Alla</div>
+        </div>
+        <span class="c" style="left:5px;top:70px">Visar 1 aktiva ärenden</span>
+        <div class="btn-sq" style="left:1380px;top:48px"><svg width="14" height="13" viewBox="0 0 14 13"><path d="M12 5.2A5.2 5.2 0 0 0 2.6 3.4M2 7.8a5.2 5.2 0 0 0 9.4 1.8" fill="none" stroke="#2e64c9" stroke-width="1.8"/><path d="M1.6.6v3.6h3.6M12.4 12.4V8.8H8.8" fill="none" stroke="#2e64c9" stroke-width="1.7"/></svg>Uppdatera</div>
+        <table class="grid" style="top:95px">
+          <colgroup><col style="width:102px"><col style="width:106px"><col style="width:82px"><col style="width:208px"><col style="width:115px"><col style="width:145px"><col style="width:105px"><col style="width:96px"><col style="width:160px"><col style="width:108px"><col style="width:114px"><col style="width:106px"><col style="width:69px"></colgroup>
+          <tr style="height:49px">
+            <th><svg class="fn" style="vertical-align:-7px" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Ärende ID</th>
+            <th style="padding-left:13px"><svg class="fn" style="vertical-align:-7px" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>År - Månad</th>
+            <th style="padding-left:13px"><svg class="fn" style="vertical-align:-7px" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Prövn</th>
+            <th style="padding-left:13px"><svg class="fn" style="vertical-align:-7px" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Not</th>
+            <th style="padding-left:14px"><svg class="fn" style="vertical-align:-7px" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Skapat<svg class="sort" style="vertical-align:6px" width="7" height="10" viewBox="0 0 7 10"><path d="M3.5 0 7 4H0zM0 6h7l-3.5 4z" fill="#f2a043"/></svg></th>
+            <th style="padding-left:7px">Felkoder / Avvikelser</th>
+            <th style="padding-left:14px"><svg class="fn" style="vertical-align:-7px" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Åtgärder</th>
+            <th style="padding-left:13px"><svg class="fn" style="vertical-align:-7px" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Ägare</th>
+            <th style="padding-left:13px"><svg class="fn" style="vertical-align:-7px" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Status</th>
+            <th style="padding-left:14px"><svg class="fn" style="vertical-align:-7px" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Steg</th>
+            <th style="padding-left:13px"><svg class="fn" style="vertical-align:-7px" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Uppdaterat</th>
+            <th style="padding-left:13px"><svg class="fn" style="vertical-align:-7px" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>Kategori</th>
+            <th style="padding-left:13px"><svg class="fn" style="vertical-align:-7px" width="8" height="9" viewBox="0 0 8 9"><path d="M0 0h8L5 4v5L3 7.5V4z" fill="#1b1a6b"/></svg>P-anv</th>
+          </tr>
+          <tr style="height:39px">
+            <td class="lnk">691112223334</td><td>2026-07</td><td>ÖK</td><td>ÖK MA juli 2026 -</td><td>2026-10-06 07:26</td><td></td><td></td><td></td><td class="org">Ligger hos Förvaltningsrätten</td><td>Domstolsbeslut</td><td>2026-10-08 11:23</td><td>Uppehåll</td><td></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+   </div>
+
+   <!-- Utbetalningar -->
+   <div class="v2b" id="v2utb">
+    <div class="uframe"><div class="uinner">
+      <div class="ubtn" style="margin:68px 0 0 1473px">Uppdatera</div>
+
+      <!-- Beräkning -->
+      <div class="usec" style="margin-top:20px">
+        <div class="usec-h">
+          <svg class="pi" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.8" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="10" cy="8" r="3.2" fill="none" stroke="#111" stroke-width="1.6"/><path d="M4.3 16.3a6.5 6.5 0 0 1 11.4 0" fill="none" stroke="#111" stroke-width="1.6"/></svg>
+          <h2>Beräkning</h2>
+          <svg class="up" width="11" height="7" viewBox="0 0 11 7"><path d="M1 6l4.5-4.5L10 6" fill="none" stroke="#2e64c9" stroke-width="1.5"/></svg>
+        </div>
+        <div class="usec-b" style="height:136px">
+          <span class="c b" style="left:31px;top:49px">Månad</span>
+          <div class="uin" style="left:121px;top:33px"><span>ÅÅÅÅMM</span></div>
+          <div class="ubtn a" style="left:278px;top:33px">Beräkna</div>
+          <div class="ubtn a" style="left:433px;top:33px">Hejda</div>
+          <span class="c b" style="left:31px;top:92px">Vecka</span>
+          <div class="uin" style="left:121px;top:76px"></div>
+          <div class="ubtn a" style="left:278px;top:76px">Beräkna</div>
+          <div class="ubtn a" style="left:433px;top:76px">Hejda</div>
+          <div class="box" style="left:1097px;top:41px;width:15px;height:15px;border:1px solid #555;background:#fff"></div>
+          <span class="c" style="left:1118px;top:49px">Delutbetalning</span>
+          <div class="ubtn a" style="left:1209px;top:33px">Spara</div>
+        </div>
+      </div>
+
+      <!-- Utbetalningar - Månadsansökningar -->
+      <div class="usec" style="margin-top:31px">
+        <div class="usec-h">
+          <svg class="pi" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.8" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="10" cy="8" r="3.2" fill="none" stroke="#111" stroke-width="1.6"/><path d="M4.3 16.3a6.5 6.5 0 0 1 11.4 0" fill="none" stroke="#111" stroke-width="1.6"/></svg>
+          <h2>Utbetalningar - Månadsansökningar</h2>
+          <svg class="up" width="11" height="7" viewBox="0 0 11 7"><path d="M1 6l4.5-4.5L10 6" fill="none" stroke="#2e64c9" stroke-width="1.5"/></svg>
+        </div>
+        <div class="usec-b ub2">
+          <span class="c b lnk" style="left:32px;top:34px;font-size:11px;cursor:pointer">Öppna utbetalningar i nytt fönster &gt;&gt;</span>
+          <div class="uol" id="utClose" style="left:1333px;top:26px;width:91px"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M1 1l7 7M8 1 1 8" stroke="#2e64c9" stroke-width="1.2"/></svg>Stäng alla</div>
+          <div class="uol" id="utOpen" style="left:1454px;top:26px;width:93px"><svg width="13" height="13" viewBox="0 0 13 13"><path d="M1 4.5V1h3.5M8.5 1H12v3.5M12 8.5V12H8.5M4.5 12H1V8.5M1 1l3.8 3.8M12 1 8.2 4.8M12 12 8.2 8.2M1 12l3.8-3.8" fill="none" stroke="#2e64c9" stroke-width="1.1"/></svg>Öppna alla</div>
+          <table class="ut" id="utTab">
+            <colgroup><col><col><col><col><col><col><col><col><col><col><col><col><col></colgroup>
+            <tr style="height:34px"><th></th><th>Utbetalningsdatum</th><th>Fr.o.m.</th><th>T.o.m.</th><th>Ersdgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Admin.avg</th><th>Kvar dgr</th><th>Spec</th></tr>
+
+            <tr class="um"><td class="uc"><svg class="ch" width="8" height="5"><use href="#i-cd"/></svg></td><td>2026-10-22</td><td>2026-12</td><td>2026-12</td><td class="n">22 dgr</td><td class="n">0,00 kr</td><td class="n">0,00 kr</td><td class="n">0,00 kr</td><td></td><td class="n">0,00 kr</td><td></td><td class="n">34 dgr</td><td class="uc"><svg width="16" height="19"><use href="#i-pdf"/></svg></td></tr>
+            <tr class="ud"><td colspan="13" class="udc"><table class="ui">
+              <tr><th>Utbet.datum</th><th>År-Månad</th><th>Karens</th><th>Avst.dgr</th><th>Hinderdgr</th><th>Inkomst(dgr)</th><th>Inkomst(kr)</th><th>Deltidsmånad</th><th>Ers.dgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Ersnivå</th><th>Sort</th><th>Manuell</th><th>Återutbet</th><th>Admin.avg</th></tr>
+              <tr><td>2026-10-22</td><td>2026-12</td><td></td><td></td><td></td><td class="n">22,00</td><td></td><td>Nej</td><td class="n">22 dgr</td><td class="n">0,00 kr</td><td class="n">0,00 kr</td><td class="n">0,00 kr</td><td></td><td></td><td>Finansieringsgrundande</td><td></td><td>Nej</td><td></td><td></td></tr>
+            </table></td></tr>
+
+            <tr class="um alt"><td class="uc"><svg class="ch" width="8" height="5"><use href="#i-cd"/></svg></td><td>2026-06-25</td><td>2026-11</td><td>2026-11</td><td class="n">0 dgr</td><td class="n">2 030,00 kr</td><td class="n">478,00 kr</td><td class="n">1 552,00 kr</td><td></td><td class="n">0,00 kr</td><td></td><td class="n">34 dgr</td><td class="uc"><svg width="16" height="19"><use href="#i-pdf"/></svg></td></tr>
+            <tr class="ud"><td colspan="13" class="udc"><table class="ui">
+              <tr><th>Utbet.datum</th><th>År-Månad</th><th>Karens</th><th>Avst.dgr</th><th>Hinderdgr</th><th>Inkomst(dgr)</th><th>Inkomst(kr)</th><th>Deltidsmånad</th><th>Ers.dgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Ersnivå</th><th>Sort</th><th>Manuell</th><th>Återutbet</th><th>Admin.avg</th></tr>
+              <tr><td>2026-06-25</td><td>2026-11</td><td></td><td></td><td class="n">5,00</td><td class="n">13,26</td><td class="n">31 000,00 kr</td><td>Ja</td><td class="n">0 dgr</td><td class="n">2 030,00 kr</td><td class="n">478,00 kr</td><td class="n">1 552,00 kr</td><td></td><td></td><td>Finansieringsgrundande</td><td>N1</td><td>Nej</td><td></td><td></td></tr>
+            </table></td></tr>
+
+            <tr class="um"><td class="uc"><svg class="ch" width="8" height="5"><use href="#i-cd"/></svg></td><td>2026-05-28</td><td>2026-10</td><td>2026-10</td><td class="n">8 dgr</td><td class="n">4 750,00 kr</td><td class="n">1 118,00 kr</td><td class="n">3 632,00 kr</td><td></td><td class="n">0,00 kr</td><td></td><td class="n">38 dgr</td><td class="uc"><svg width="16" height="19"><use href="#i-pdf"/></svg></td></tr>
+            <tr class="ud"><td colspan="13" class="udc"><table class="ui">
+              <tr><th>Utbet.datum</th><th>År-Månad</th><th>Karens</th><th>Avst.dgr</th><th>Hinderdgr</th><th>Inkomst(dgr)</th><th>Inkomst(kr)</th><th>Deltidsmånad</th><th>Ers.dgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Ersnivå</th><th>Sort</th><th>Manuell</th><th>Återutbet</th><th>Admin.avg</th></tr>
+              <tr><td>2026-05-28</td><td>2026-10</td><td></td><td></td><td></td><td class="n">13,26</td><td class="n">18 000,00 kr</td><td>Ja</td><td class="n">8 dgr</td><td class="n">4 750,00 kr</td><td class="n">1 118,00 kr</td><td class="n">3 632,00 kr</td><td></td><td></td><td>Finansieringsgrundande</td><td>N1</td><td>Nej</td><td></td><td></td></tr>
+            </table></td></tr>
+
+            <tr class="um alt"><td class="uc"><svg class="ch" width="8" height="5"><use href="#i-cd"/></svg></td><td>2026-04-23</td><td>2026-09</td><td>2026-09</td><td class="n">19 dgr</td><td class="n">6 790,00 kr</td><td class="n">1 598,00 kr</td><td class="n">5 192,00 kr</td><td></td><td class="n">0,00 kr</td><td></td><td class="n">47 dgr</td><td class="uc"><svg width="16" height="19"><use href="#i-pdf"/></svg></td></tr>
+            <tr class="ud"><td colspan="13" class="udc"><table class="ui">
+              <tr><th>Utbet.datum</th><th>År-Månad</th><th>Karens</th><th>Avst.dgr</th><th>Hinderdgr</th><th>Inkomst(dgr)</th><th>Inkomst(kr)</th><th>Deltidsmånad</th><th>Ers.dgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Ersnivå</th><th>Sort</th><th>Manuell</th><th>Återutbet</th><th>Admin.avg</th></tr>
+              <tr><td>2026-04-23</td><td>2026-09</td><td></td><td></td><td></td><td class="n">9,51</td><td class="n">4 000,00 kr</td><td>Ja</td><td class="n">19 dgr</td><td class="n">6 790,00 kr</td><td class="n">1 598,00 kr</td><td class="n">5 192,00 kr</td><td></td><td></td><td>Finansieringsgrundande</td><td>N1</td><td>Nej</td><td></td><td></td></tr>
+            </table></td></tr>
+
+            <tr class="um"><td class="uc"><svg class="ch" width="8" height="5"><use href="#i-cd"/></svg></td><td>2026-03-26</td><td>2026-08</td><td>2026-08</td><td class="n">10 dgr</td><td class="n">0,00 kr</td><td class="n">0,00 kr</td><td class="n">0,00 kr</td><td></td><td class="n">0,00 kr</td><td></td><td class="n">59 dgr</td><td class="uc"><svg width="16" height="19"><use href="#i-pdf"/></svg></td></tr>
+            <tr class="ud"><td colspan="13" class="udc"><table class="ui">
+              <tr><th>Utbet.datum</th><th>År-Månad</th><th>Karens</th><th>Avst.dgr</th><th>Hinderdgr</th><th>Inkomst(dgr)</th><th>Inkomst(kr)</th><th>Deltidsmånad</th><th>Ers.dgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Ersnivå</th><th>Sort</th><th>Manuell</th><th>Återutbet</th><th>Admin.avg</th></tr>
+              <tr><td>2026-03-26</td><td>2026-08</td><td></td><td></td><td></td><td class="n">20,00</td><td class="n">10 000,00 kr</td><td>Nej</td><td class="n">10 dgr</td><td class="n">0,00 kr</td><td class="n">0,00 kr</td><td class="n">0,00 kr</td><td></td><td></td><td>Finansieringsgrundande</td><td></td><td>Nej</td><td></td><td></td></tr>
+            </table></td></tr>
+
+            <tr class="um alt"><td class="uc"><svg class="ch" width="8" height="5"><use href="#i-cd"/></svg></td><td>2026-02-26</td><td>2026-07</td><td>2026-07</td><td class="n">18 dgr</td><td class="n">3 182,00 kr</td><td class="n">749,00 kr</td><td class="n">2 433,00 kr</td><td></td><td class="n">0,00 kr</td><td></td><td class="n">59 dgr</td><td class="uc"><svg width="16" height="19"><use href="#i-pdf"/></svg></td></tr>
+            <tr class="ud"><td colspan="13" class="udc"><table class="ui">
+              <tr><th>Utbet.datum</th><th>År-Månad</th><th>Karens</th><th>Avst.dgr</th><th>Hinderdgr</th><th>Inkomst(dgr)</th><th>Inkomst(kr)</th><th>Deltidsmånad</th><th>Ers.dgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Ersnivå</th><th>Sort</th><th>Manuell</th><th>Återutbet</th><th>Admin.avg</th></tr>
+              <tr><td>2026-02-26</td><td>2026-07</td><td></td><td></td><td></td><td class="n">15,10</td><td class="n">3 000,00 kr</td><td>Ja</td><td class="n">18 dgr</td><td class="n">3 182,00 kr</td><td class="n">749,00 kr</td><td class="n">2 433,00 kr</td><td></td><td></td><td>Finansieringsgrundande</td><td>N1</td><td>Nej</td><td></td><td></td></tr>
+            </table></td></tr>
+
+            <tr class="um"><td class="uc"><svg class="ch" width="8" height="5"><use href="#i-cd"/></svg></td><td>2026-01-22</td><td>2026-06</td><td>2026-06</td><td class="n">12 dgr</td><td class="n">11 916,00 kr</td><td class="n">2 804,00 kr</td><td class="n">9 112,00 kr</td><td></td><td class="n">0,00 kr</td><td></td><td class="n">65 dgr</td><td class="uc"><svg width="16" height="19"><use href="#i-pdf"/></svg></td></tr>
+            <tr class="ud"><td colspan="13" class="udc"><table class="ui">
+              <tr><th>Utbet.datum</th><th>År-Månad</th><th>Karens</th><th>Avst.dgr</th><th>Hinderdgr</th><th>Inkomst(dgr)</th><th>Inkomst(kr)</th><th>Deltidsmånad</th><th>Ers.dgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Ersnivå</th><th>Sort</th><th>Manuell</th><th>Återutbet</th><th>Admin.avg</th></tr>
+              <tr><td>2026-01-22</td><td>2026-06</td><td></td><td></td><td></td><td class="n">11,00</td><td class="n">5 000,00 kr</td><td>Ja</td><td class="n">12 dgr</td><td class="n">5 958,00 kr</td><td class="n">1 402,00 kr</td><td class="n">4 556,00 kr</td><td></td><td></td><td>Finansieringsgrundande</td><td>N1</td><td>Nej</td><td></td><td></td></tr>
+            </table></td></tr>
+
+            <tr class="um alt"><td class="uc"><svg class="ch" width="8" height="5"><use href="#i-cd"/></svg></td><td>2025-11-20</td><td>2026-05</td><td>2026-05</td><td class="n">16 dgr</td><td class="n">7 158,00 kr</td><td class="n">1 684,00 kr</td><td class="n">5 474,00 kr</td><td></td><td class="n">0,00 kr</td><td></td><td class="n">87 dgr</td><td class="uc"><svg width="16" height="19"><use href="#i-pdf"/></svg></td></tr>
+            <tr class="ud"><td colspan="13" class="udc"><table class="ui">
+              <tr><th>Utbet.datum</th><th>År-Månad</th><th>Karens</th><th>Avst.dgr</th><th>Hinderdgr</th><th>Inkomst(dgr)</th><th>Inkomst(kr)</th><th>Deltidsmånad</th><th>Ers.dgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Ersnivå</th><th>Sort</th><th>Manuell</th><th>Återutbet</th><th>Admin.avg</th></tr>
+              <tr><td>2025-11-20</td><td>2026-05</td><td></td><td></td><td></td><td class="n">13,50</td><td class="n">6 300,00 kr</td><td>Ja</td><td class="n">16 dgr</td><td class="n">3 854,00 kr</td><td class="n">907,00 kr</td><td class="n">2 947,00 kr</td><td></td><td></td><td>Finansieringsgrundande</td><td>N1</td><td>Nej</td><td></td><td></td></tr>
+            </table></td></tr>
+
+            <tr class="um"><td class="uc"><svg class="ch" width="8" height="5"><use href="#i-cd"/></svg></td><td>2025-11-20</td><td>2026-04</td><td>2026-04</td><td class="n">22 dgr</td><td class="n">7 158,00 kr</td><td class="n">1 684,00 kr</td><td class="n">5 474,00 kr</td><td></td><td class="n">0,00 kr</td><td></td><td class="n">87 dgr</td><td class="uc"><svg width="16" height="19"><use href="#i-pdf"/></svg></td></tr>
+            <tr class="ud"><td colspan="13" class="udc"><table class="ui">
+              <tr><th>Utbet.datum</th><th>År-Månad</th><th>Karens</th><th>Avst.dgr</th><th>Hinderdgr</th><th>Inkomst(dgr)</th><th>Inkomst(kr)</th><th>Deltidsmånad</th><th>Ers.dgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Ersnivå</th><th>Sort</th><th>Manuell</th><th>Återutbet</th><th>Admin.avg</th></tr>
+              <tr><td>2025-11-20</td><td>2026-04</td><td></td><td></td><td></td><td class="n">13,50</td><td class="n">12 600,00 kr</td><td>Ja</td><td class="n">22 dgr</td><td class="n">3 854,00 kr</td><td class="n">907,00 kr</td><td class="n">2 947,00 kr</td><td></td><td></td><td>Finansieringsgrundande</td><td>N1</td><td>Nej</td><td></td><td></td></tr>
+            </table></td></tr>
+
+            <tr class="um alt"><td class="uc"><svg class="ch" width="8" height="5"><use href="#i-cd"/></svg></td><td>2025-11-20</td><td>2026-03</td><td>2026-03</td><td class="n">22 dgr</td><td class="n">7 158,00 kr</td><td class="n">1 684,00 kr</td><td class="n">5 474,00 kr</td><td></td><td class="n">0,00 kr</td><td></td><td class="n">87 dgr</td><td class="uc"><svg width="16" height="19"><use href="#i-pdf"/></svg></td></tr>
+            <tr class="ud"><td colspan="13" class="udc"><table class="ui">
+              <tr><th>Utbet.datum</th><th>År-Månad</th><th>Karens</th><th>Avst.dgr</th><th>Hinderdgr</th><th>Inkomst(dgr)</th><th>Inkomst(kr)</th><th>Deltidsmånad</th><th>Ers.dgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Ersnivå</th><th>Sort</th><th>Manuell</th><th>Återutbet</th><th>Admin.avg</th></tr>
+              <tr><td>2025-11-20</td><td>2026-03</td><td></td><td></td><td></td><td class="n">13,50</td><td class="n">8 400,00 kr</td><td>Ja</td><td class="n">22 dgr</td><td class="n">3 854,00 kr</td><td class="n">907,00 kr</td><td class="n">2 947,00 kr</td><td></td><td></td><td>Finansieringsgrundande</td><td>N1</td><td>Nej</td><td></td><td></td></tr>
+            </table></td></tr>
+
+            <tr class="um"><td class="uc"><svg class="ch" width="8" height="5"><use href="#i-cd"/></svg></td><td>2025-11-20</td><td>2026-02</td><td>2026-02</td><td class="n">22 dgr</td><td class="n">7 158,00 kr</td><td class="n">1 684,00 kr</td><td class="n">5 474,00 kr</td><td></td><td class="n">0,00 kr</td><td></td><td class="n">87 dgr</td><td class="uc"><svg width="16" height="19"><use href="#i-pdf"/></svg></td></tr>
+            <tr class="ud"><td colspan="13" class="udc"><table class="ui">
+              <tr><th>Utbet.datum</th><th>År-Månad</th><th>Karens</th><th>Avst.dgr</th><th>Hinderdgr</th><th>Inkomst(dgr)</th><th>Inkomst(kr)</th><th>Deltidsmånad</th><th>Ers.dgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Ersnivå</th><th>Sort</th><th>Manuell</th><th>Återutbet</th><th>Admin.avg</th></tr>
+              <tr><td>2025-11-20</td><td>2026-02</td><td></td><td></td><td></td><td class="n">13,50</td><td></td><td>Ja</td><td class="n">22 dgr</td><td class="n">3 854,00 kr</td><td class="n">907,00 kr</td><td class="n">2 947,00 kr</td><td></td><td></td><td>Finansieringsgrundande</td><td>N1</td><td>Nej</td><td></td><td></td></tr>
+            </table></td></tr>
+
+            <tr class="um alt"><td class="uc"><svg class="ch" width="8" height="5"><use href="#i-cd"/></svg></td><td>2025-11-20</td><td>2026-01</td><td>2026-01</td><td class="n">15 dgr</td><td class="n">7 158,00 kr</td><td class="n">1 684,00 kr</td><td class="n">5 474,00 kr</td><td></td><td class="n">0,00 kr</td><td></td><td class="n">87 dgr</td><td class="uc"><svg width="16" height="19"><use href="#i-pdf"/></svg></td></tr>
+            <tr class="ud"><td colspan="13" class="udc"><table class="ui">
+              <tr><th>Utbet.datum</th><th>År-Månad</th><th>Karens</th><th>Avst.dgr</th><th>Hinderdgr</th><th>Inkomst(dgr)</th><th>Inkomst(kr)</th><th>Deltidsmånad</th><th>Ers.dgr</th><th>Brutto</th><th>Skatt</th><th>Netto</th><th>Pension/EFA</th><th>Övriga avdrag</th><th>Ersnivå</th><th>Sort</th><th>Manuell</th><th>Återutbet</th><th>Admin.avg</th></tr>
+              <tr><td>2025-11-20</td><td>2026-01</td><td></td><td></td><td></td><td class="n">13,50</td><td></td><td>Ja</td><td class="n">15 dgr</td><td class="n">3 854,00 kr</td><td class="n">907,00 kr</td><td class="n">2 947,00 kr</td><td></td><td></td><td>Finansieringsgrundande</td><td>N1</td><td>Nej</td><td></td><td></td></tr>
+            </table></td></tr>
+          </table>
+        </div>
+      </div>
+    </div></div>
+   </div>
+
+   <!-- Menybar (överst i scrollen) -->
+   <div class="v2head">
+    <div class="ib" style="left:11px;width:298px"></div>
+    <div class="ib" style="left:308px;width:287px"></div>
+    <div class="ib" style="left:594px;width:168px"></div>
+    <div class="ib" style="left:761px;width:228px"></div>
+    <div class="ib" style="left:988px;width:209px"></div>
+    <div class="ib" style="left:1196px;width:260px"></div>
+    <div class="ib" style="left:1455px;width:198px"></div>
+    <span class="c" style="left:62px;top:50px">Namn</span>
+    <span class="c b" style="left:147px;top:50px">Daniel Larsson</span>
+    <span class="c" style="left:359px;top:50px">Personnummer</span>
+    <span class="c b" style="left:447px;top:50px">199503152398</span>
+    <svg class="a" style="left:529px;top:44px" width="11" height="12" viewBox="0 0 11 12"><rect x="3" y=".5" width="7" height="8" rx="1" fill="none" stroke="#222" stroke-width="1.1"/><path d="M1 3.5v7.5h7" fill="none" stroke="#222" stroke-width="1.1"/></svg>
+    <span class="c" style="left:647px;top:50px">Medlem</span>
+    <span class="c b" style="left:695px;top:50px">Ja</span>
+    <span class="c" style="left:814px;top:50px">Försäkring</span>
+    <span class="c b" style="left:874px;top:50px">ALF2024</span>
+    <svg class="a" style="left:925px;top:45px" width="12" height="10" viewBox="0 0 12 10"><path d="M0 3h10M8 .5 10.5 3 8 5.5M12 7H2M4 4.5 1.5 7 4 9.5" fill="none" stroke="#111" stroke-width="1.4"/></svg>
+    <span class="c" style="left:1039px;top:50px">Mina Sidor</span>
+    <span class="c b" style="left:1101px;top:50px">Ja</span>
+    <span class="c b" style="left:1116px;top:50px">Aktiv</span>
+    <svg class="a" style="left:1249px;top:45px" width="11" height="10" viewBox="0 0 11 10"><circle cx="6" cy="6" r="3.2" fill="none" stroke="#5cb85c" stroke-width="1.6"/><path d="M1 4.5a5 5 0 0 1 4-4" fill="none" stroke="#5cb85c" stroke-width="1.6"/></svg>
+    <span class="c" style="left:1265px;top:50px">Anmäld på AF</span>
+    <span class="c b" style="left:1343px;top:50px">2026-07-20</span>
+    <span class="c" style="left:1506px;top:50px">Aktuell Handläggare</span>
+
+    <div class="box" style="left:12px;top:82px;width:1641px;height:38px;background:#f2f2f2;border:1px solid #d6d9dd;border-bottom:1px solid #dedede"></div>
+    <div class="ptab" style="left:13px;width:107px;height:38px;background:#fff">Personvy</div>
+    <div class="ptab" style="left:120px;width:165px">Meddelanden</div>
+    <div class="ptab" style="left:285px;width:85px">Logg</div>
+    <div class="ptab" style="left:370px;width:166px">Övergångsuppgifter</div>
+    <div class="ptab" style="left:536px;width:177px">Handlingar och beslut</div>
+
+    <div class="box" style="left:19px;top:158px;width:1627px;height:1px;background:#d6d6d6"></div>
+    <div class="stab" id="stPer" style="left:19px;width:73px">Personvy</div>
+    <div class="stab" id="stUtb" style="left:92px;width:115px">Utbetalningar</div>
+   </div>
+   </div>
+
+    <!-- Scroll-knappar -->
+    <div class="sbtn" id="v2up" style="left:1568px"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M5.5 11.5V1.5M1.5 5.5l4-4 4 4" fill="none" stroke="#fff" stroke-width="1.8"/></svg></div>
+    <div class="sbtn" id="v2down" style="left:1613px"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M5.5 .5v10M1.5 6.5l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.8"/></svg></div>
+  </div>
+
+  <!-- ===== View 3: adressuppgifter ===== -->
+  <div id="view3">
+    <!-- Infofält -->
+    <div class="ib" style="left:11px;width:298px"></div>
+    <div class="ib" style="left:308px;width:287px"></div>
+    <div class="ib" style="left:594px;width:168px"></div>
+    <div class="ib" style="left:761px;width:228px"></div>
+    <div class="ib" style="left:988px;width:209px"></div>
+    <div class="ib" style="left:1196px;width:260px"></div>
+    <div class="ib" style="left:1455px;width:214px"></div>
+    <span class="c" style="left:62px;top:50px">Namn</span>
+    <span class="c b" style="left:147px;top:50px">Daniel Larsson</span>
+    <span class="c" style="left:359px;top:50px">Personnummer</span>
+    <span class="c b" style="left:447px;top:50px">199503152398</span>
+    <svg class="a" style="left:529px;top:44px" width="11" height="12" viewBox="0 0 11 12"><rect x="3" y=".5" width="7" height="8" rx="1" fill="none" stroke="#222" stroke-width="1.1"/><path d="M1 3.5v7.5h7" fill="none" stroke="#222" stroke-width="1.1"/></svg>
+    <span class="c" style="left:647px;top:50px">Medlem</span>
+    <span class="c b" style="left:695px;top:50px">Ja</span>
+    <span class="c" style="left:814px;top:50px">Försäkring</span>
+    <span class="c b" style="left:874px;top:50px">ALF2024</span>
+    <svg class="a" style="left:925px;top:45px" width="12" height="10" viewBox="0 0 12 10"><path d="M0 3h10M8 .5 10.5 3 8 5.5M12 7H2M4 4.5 1.5 7 4 9.5" fill="none" stroke="#111" stroke-width="1.4"/></svg>
+    <span class="c" style="left:1039px;top:50px">Mina Sidor</span>
+    <span class="c b" style="left:1101px;top:50px">Ja</span>
+    <span class="c b" style="left:1116px;top:50px">Aktiv</span>
+    <svg class="a" style="left:1249px;top:45px" width="11" height="10" viewBox="0 0 11 10"><circle cx="6" cy="6" r="3.2" fill="none" stroke="#5cb85c" stroke-width="1.6"/><path d="M1 4.5a5 5 0 0 1 4-4" fill="none" stroke="#5cb85c" stroke-width="1.6"/></svg>
+    <span class="c" style="left:1265px;top:50px">Anmäld på AF</span>
+    <span class="c b" style="left:1343px;top:50px">2026-07-20</span>
+    <span class="c" style="left:1506px;top:50px">Aktuell Handläggare</span>
+
+    <!-- Huvudpanel -->
+    <div class="box" style="left:12px;top:82px;width:1657px;height:585px;background:#fff;border:1px solid #d6d9dd"></div>
+    <div class="box" style="left:12px;top:82px;width:1657px;height:38px;background:#f2f2f2;border:1px solid #d6d9dd;border-bottom:1px solid #dedede"></div>
+    <div class="ptab" style="left:13px;width:107px;height:38px;background:#fff">Personvy</div>
+    <div class="ptab" style="left:120px;width:165px">Meddelanden</div>
+    <div class="ptab" style="left:285px;width:85px">Logg</div>
+    <div class="ptab" style="left:370px;width:166px">Övergångsuppgifter</div>
+    <div class="ptab" style="left:536px;width:177px">Handlingar och beslut</div>
+
+    <div class="box" style="left:18px;top:127px;width:1644px;height:532px;border:1px solid #dedede"></div>
+    <div class="box" style="left:18px;top:158px;width:1644px;height:1px;background:#d6d6d6"></div>
+    <span class="c" id="subPersonvy" style="left:29px;top:143px;font-size:12px;color:#333;cursor:pointer">Personvy</span>
+    <div class="box" style="left:92px;top:127px;width:130px;height:32px;background:#fff;border:1.5px solid #2e64c9"></div>
+    <span class="c lnk" style="left:103px;top:143px;font-size:12px">Adressuppgifter</span>
+
+    <!-- Adress -->
+    <span class="c b" style="left:30px;top:201px;font-size:13.6px;color:#111">Adress</span>
+    <span class="c b" style="left:1447px;top:199px;font-size:10.6px">Prenumeration Mimer</span>
+    <span class="c" style="left:1580px;top:199px;font-size:10.6px">2026-04-23</span>
+    <table class="at" style="top:215px">
+      <colgroup><col style="width:178px"><col style="width:140px"><col style="width:141px"><col style="width:165px"><col style="width:125px"><col style="width:180px"><col style="width:98px"><col style="width:81px"><col style="width:253px"><col style="width:234px"></colgroup>
+      <tr style="height:34px"><th>Adress typ</th><th>Adress</th><th>Adress fortsättning</th><th>Adress fortsättning 2</th><th>C/o</th><th>Postnummer</th><th>Ort</th><th>Land</th><th>Datum from</th><th>Datum tom</th></tr>
+      <tr style="height:25px"><td>Ordinarie adress</td><td>Blomsterstigen 1</td><td></td><td></td><td></td><td>984 32</td><td>Pajala</td><td></td><td>2026-09-15</td><td><span class="dash"></span></td></tr>
+      <tr style="height:26px;background:#f8f8f8"><td>Tillfällig adress</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dash"></span></td><td><span class="dash"></span></td></tr>
+    </table>
+    <span class="add" style="left:1568px;top:319px"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="7.5" fill="#2a6ee0"/><path d="M7.5 3.5v8M3.5 7.5h8" stroke="#fff" stroke-width="2"/></svg>Lägg till</span>
+
+    <!-- Egen tillfällig adress -->
+    <span class="c b" style="left:30px;top:355px;font-size:13.6px;color:#111">Egen tillfällig adress - Våra sidor</span>
+    <table class="at" style="top:369px">
+      <colgroup><col style="width:188px"><col style="width:166px"><col style="width:159px"><col style="width:121px"><col style="width:130px"><col style="width:158px"><col style="width:128px"><col style="width:76px"><col style="width:190px"><col style="width:183px"><col style="width:96px"></colgroup>
+      <tr style="height:35px"><th>Adress typ</th><th>Adress</th><th>Adress fortsättning</th><th>Adress fortsättning 2</th><th>C/o</th><th>Postnummer</th><th>Ort</th><th>Land</th><th>Datum from</th><th>Datum tom</th><th></th></tr>
+      <tr style="height:26px"><td>Egen tillfällig adress</td><td>Blomsterstigen 1</td><td></td><td></td><td></td><td>984 32</td><td>PAJALA</td><td></td><td>2026-07-27</td><td>2026-08-31</td><td style="padding:0"><svg style="margin:0 auto" width="10" height="12" viewBox="0 0 10 12"><path d="M.5 2.5h9M3.5 2.5V1h3v1.5M1.5 2.5l.6 9h5.8l.6-9M4 4.5v5M6 4.5v5" fill="none" stroke="#a9c3ee" stroke-width="1"/></svg></td></tr>
+    </table>
+
+    <!-- Telefonnummer -->
+    <div class="pbox" style="left:44px;top:465px;width:780px;height:172px"></div>
+    <div class="box" style="left:45px;top:497px;width:778px;height:1px;background:#d0d0d0"></div>
+    <svg class="a" style="left:51px;top:478px" width="11" height="7" viewBox="0 0 11 7"><path d="M1 6l4.5-4.5L10 6" fill="none" stroke="#333" stroke-width="1.3"/></svg>
+    <span class="c b" style="left:74px;top:481px;font-size:10.6px">Telefonnummer</span>
+    <span class="c sb" style="left:180px;top:518px;font-size:10.6px">Typ</span>
+    <span class="c" style="left:316px;top:519px;font-size:10.6px">Nummer</span>
+    <svg class="a" style="left:363px;top:513px" width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#111"/><circle cx="5" cy="2.6" r=".9" fill="#fff"/><path d="M5 4.3v3.6" stroke="#fff" stroke-width="1.5"/></svg>
+    <div class="box" style="left:45px;top:540px;width:778px;height:26px;background:#fff;border-top:1px solid #d6d6d6"></div>
+    <div class="box" style="left:173px;top:540px;width:1px;height:26px;background:#ddd"></div>
+    <div class="box" style="left:294px;top:540px;width:1px;height:26px;background:#ddd"></div>
+    <div class="box" style="left:437px;top:540px;width:1px;height:26px;background:#ddd"></div>
+    <div class="box" style="left:566px;top:540px;width:1px;height:26px;background:#ddd"></div>
+    <div class="box" style="left:694px;top:540px;width:1px;height:26px;background:#ddd"></div>
+    <span class="c" style="left:179px;top:554px;font-size:10.6px">Mobil</span>
+    <span class="c" style="left:314px;top:554px;font-size:10.6px">+46712345678</span>
+    <svg class="a" style="left:625px;top:548px" width="10" height="12" viewBox="0 0 10 12"><path d="M.5 2.5h9M3.5 2.5V1h3v1.5M1.5 2.5l.6 9h5.8l.6-9M4 4.5v5M6 4.5v5" fill="none" stroke="#a9c3ee" stroke-width="1"/></svg>
+    <span class="add" style="left:755px;top:584px"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="7.5" fill="#2a6ee0"/><path d="M7.5 3.5v8M3.5 7.5h8" stroke="#fff" stroke-width="2"/></svg>Lägg till</span>
+    <div class="a" style="left:677px;top:606px;width:141px;height:26px;background:#1f6dd6;color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:26px">Spara</div>
+
+    <!-- E-post -->
+    <div class="pbox" style="left:855px;top:465px;width:780px;height:88px"></div>
+    <div class="box" style="left:856px;top:496px;width:778px;height:1px;background:#d0d0d0"></div>
+    <span class="c b" style="left:860px;top:481px;font-size:10.6px">E-post</span>
+    <span class="c" style="left:870px;top:511px;font-size:10.6px">daniel.larsson@gmail.com</span>
+    <div class="btn-sq" style="left:1486px;top:518px;width:140px;height:27px;line-height:24px">Editera</div>
+
+    <!-- Scroll-knappar -->
+    <div class="a" style="left:1583px;top:832px;width:37px;height:37px;border-radius:50%;background:#2a6ee0"></div>
+    <svg class="a" style="left:1596px;top:845px" width="11" height="12" viewBox="0 0 11 12"><path d="M5.5 11.5V1.5M1.5 5.5l4-4 4 4" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+    <div class="a" style="left:1628px;top:832px;width:37px;height:37px;border-radius:50%;background:#2a6ee0"></div>
+    <svg class="a" style="left:1641px;top:845px" width="11" height="12" viewBox="0 0 11 12"><path d="M5.5 .5v10M1.5 6.5l4 4 4-4" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <div id="foot">
+    <div class="btn-outline" style="left:1351px;top:17px;width:141px;height:28px;border-width:1px;font-size:12px;line-height:26px">Spara</div>
+    <div class="a" style="left:1507px;top:17px;width:141px;height:28px;background:#1f6dd6;color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:28px">OK</div>
+  </div>
+</div>
+
+<script>
+  function fit() {
+    var s = Math.min(window.innerWidth / 1919, window.innerHeight / 910);
+    document.getElementById('stage').style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  var stage = document.getElementById('stage');
+  var tabA = document.getElementById('tabA');
+  var tabB = document.getElementById('tabB');
+  var view2 = document.getElementById('view2');
+  var v2s = document.getElementById('v2s');
+  // view 4 = Utbetalningar (visas inuti view2)
+  function show(view) {
+    stage.className = view === 1 ? '' : view === 3 ? 'v2 v3' : 'v2';
+    tabA.className = 'tab keep ' + (view === 1 ? 'on' : 'off');
+    tabB.className = 'tab keep ' + (view === 1 ? 'off' : 'on');
+    if (view === 2 || view === 4) {
+      view2.classList.toggle('utb', view === 4);
+      v2s.scrollTop = 0;
+    }
+  }
+  // Fliken Utbetalningar öppnas via länken "Alla utbetalningar >>"
+  document.getElementById('allUtb').addEventListener('click', function () { view2.classList.add('uopen'); show(4); });
+  document.getElementById('stUtb').addEventListener('click', function () { show(4); });
+  document.getElementById('stPer').addEventListener('click', function () { show(2); });
+  var utTab = document.getElementById('utTab');
+  function utSet(row, open) {
+    row.classList.toggle('open', open);
+    row.nextElementSibling.classList.toggle('open', open);
+  }
+  function utAll(open) {
+    utTab.querySelectorAll('tr.um').forEach(function (r) { utSet(r, open); });
+    utWide();
+  }
+  function utWide() { utTab.classList.toggle('wide', !!utTab.querySelector('tr.um.open')); }
+  utTab.querySelectorAll('tr.um').forEach(function (r) {
+    r.addEventListener('click', function () { utSet(r, !r.classList.contains('open')); utWide(); });
+  });
+  // Kopiering från utbetalningstabellen: ett värde per rad (tomma celler hoppas över),
+  // detaljtabellen som "Utbet.datum", datum, rubrikrad och sedan värdena.
+  var UT_HDR = 'År-Månad      Karens             Avst.dgr           Hinderdgr      Inkomst(dgr)                             Inkomst(kr)   Deltidsmånad                             Ers.dgr             Brutto               Skatt                 Netto                Pension/EFA Övriga avdrag                             Ersnivå            Sort                    Manuell          Återutbet        Admin.avg';
+  function utVals(cells) {
+    return [].map.call(cells, function (c) { return c.textContent.trim(); }).filter(Boolean);
+  }
+  document.addEventListener('copy', function (e) {
+    var sel = window.getSelection();
+    if (!sel.rangeCount || !sel.containsNode(utTab, true)) return;
+    var groups = [];
+    utTab.querySelectorAll('tr.um').forEach(function (r) {
+      var det = r.nextElementSibling;
+      if (!sel.containsNode(r, true) && !sel.containsNode(det, true)) return;
+      var lines = utVals(r.cells);
+      if (det.classList.contains('open')) {
+        var rows = [].slice.call(det.querySelectorAll('table.ui tr')).slice(1);
+        lines.push('Utbet.datum', rows[0].cells[0].textContent.trim(), UT_HDR);
+        rows.forEach(function (dr) { lines = lines.concat(utVals([].slice.call(dr.cells, 1))); });
+      }
+      groups.push(lines.join('\n'));
+    });
+    if (!groups.length) return;
+    e.clipboardData.setData('text/plain', groups.join('\n\n'));
+    e.preventDefault();
+  });
+  document.getElementById('utOpen').addEventListener('click', function () { utAll(true); });
+  document.getElementById('utClose').addEventListener('click', function () { utAll(false); });
+  document.getElementById('v2up').addEventListener('click', function () { v2s.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.getElementById('v2down').addEventListener('click', function () { v2s.scrollTo({ top: v2s.scrollHeight, behavior: 'smooth' }); });
+  tabA.addEventListener('click', function () { show(1); });
+  tabB.addEventListener('click', function () { show(2); });
+  document.getElementById('nameLink').addEventListener('click', function () { show(2); });
+  document.getElementById('addrLink').addEventListener('click', function () { show(3); });
+  document.getElementById('subPersonvy').addEventListener('click', function () { show(2); });
+  document.querySelectorAll('#lower .pnl-h.tg').forEach(function (h) {
+    h.addEventListener('click', function (e) {
+      if (e.target.closest('.hl')) return;
+      h.parentNode.classList.toggle('closed');
+    });
+  });
+  document.querySelectorAll('tr.xrow').forEach(function (row) {
+    var det = row.nextElementSibling;
+    row.addEventListener('click', function () {
+      row.classList.toggle('open');
+      det.classList.toggle('open');
+    });
+  });
+
+  if (location.hash === '#v2') show(2);
+  if (location.hash === '#v3') show(3);
+</script>
+</body>
+</html>
