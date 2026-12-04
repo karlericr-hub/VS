@@ -1658,8 +1658,9 @@
       xlT.tBodies[0].rows[r - 1].cells[0].classList.add('sel');
       if (multi) for (c = c1; c <= c2; c++) if (r !== xlA[0] || c !== xlA[1]) xlCell(r, c).classList.add('s');
     }
-    var g = xlG.getBoundingClientRect(), p = xlCell(r1, c1).getBoundingClientRect(), q = xlCell(r2, c2).getBoundingClientRect(), b = document.getElementById('xlBox');
-    b.style.cssText = 'display:block;left:' + (p.left - g.left + xlG.scrollLeft - 1) + 'px;top:' + (p.top - g.top + xlG.scrollTop - 1) + 'px;width:' + (q.right - p.left + 1) + 'px;height:' + (q.bottom - p.top + 1) + 'px';
+    // Sidan skalas (#stage transform: scale), så skärmmått räknas om till sidans egna pixlar
+    var g = xlG.getBoundingClientRect(), k = g.width / xlG.offsetWidth || 1, p = xlCell(r1, c1).getBoundingClientRect(), q = xlCell(r2, c2).getBoundingClientRect(), b = document.getElementById('xlBox');
+    b.style.cssText = 'display:block;left:' + ((p.left - g.left) / k + xlG.scrollLeft - 1) + 'px;top:' + ((p.top - g.top) / k + xlG.scrollTop - 1) + 'px;width:' + ((q.right - p.left) / k + 1) + 'px;height:' + ((q.bottom - p.top) / k + 1) + 'px';
     document.getElementById('xlNb').textContent = String.fromCharCode(65 + xlA[1]) + xlA[0];
   }
   function xlHit(el) {
