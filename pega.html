@@ -241,6 +241,33 @@
   .per .p1 b { margin-right: 9px; color: #111; }
   .per .p2 { grid-column: 2; }
   .per .p3 { grid-column: 3; text-align: right; }
+  /* Lefi – popup via ögat */
+  td.ic.eyeb { cursor: pointer; }
+  #lefiOv { display: none; position: absolute; left: 0; top: 0; width: 1919px; height: 910px; background: rgba(0,0,0,.35); z-index: 50; }
+  #lefiOv.open { display: block; }
+  .lmod { position: absolute; left: 460px; top: 40px; width: 1000px; height: 830px; background: #fff; border: 1px solid #c9c9c9; box-shadow: 0 4px 18px rgba(0,0,0,.25); box-sizing: border-box; display: flex; flex-direction: column; }
+  .lmod-h { position: relative; flex: none; height: 46px; line-height: 46px; padding-left: 20px; background: #f2f2f2; border-bottom: 1px solid #dcdcdc; font-size: 13.6px; font-weight: 700; color: #111; }
+  .lmod-x { position: absolute; right: 12px; top: 11px; width: 24px; height: 24px; line-height: 22px; text-align: center; font-size: 20px; font-weight: 400; color: #555; cursor: pointer; }
+  .lmod-b { flex: 1; overflow-y: auto; padding: 0 19px 20px; font-size: 10.8px; color: #222; }
+  .lmod-b .doc { margin-top: 16px; }
+  .lmod-b .meta span { left: 420px; }
+  .lrow { display: grid; grid-template-columns: 150px 220px 100px 80px 140px 1fr; background: #fff; border: 1px solid #cfcfcf; padding: 9px 12px 9px 8px; margin-bottom: 6px; line-height: 19px; }
+  .fpb { background: #f3f4f3; border: 1px solid #dcdcdc; padding: 8px 8px 12px; margin-bottom: 6px; }
+  .fpb-t { font-weight: 700; font-size: 11.5px; color: #111; margin-bottom: 12px; }
+  .fpg { display: grid; grid-template-columns: repeat(6, 1fr); padding: 0 8px 14px; line-height: 15px; }
+  .fpg b { display: block; color: #111; }
+  .fpu { background: #fff; margin: 0 8px; padding-bottom: 8px; }
+  .fpu-h { height: 42px; line-height: 42px; padding-left: 12px; background: #eeeeee; font-weight: 700; color: #111; margin-bottom: 14px; }
+  .fpu .fpg { padding: 0 20px 20px; }
+  .fpd-h { height: 44px; line-height: 44px; margin: 0 10px; padding-left: 14px; background: #eeeeee; font-weight: 700; font-size: 13.6px; color: #111; }
+  .fpd { margin: 12px 10px 0; background: #f3f4f3; padding: 10px 8px 8px; }
+  .fpd table { border-collapse: collapse; font-size: 10.6px; background: #fff; }
+  .fpd th { background: #f2f2f2; font-weight: 700; color: #111; text-align: left; padding: 0 6px; height: 25px; border: 1px solid #dcdcdc; white-space: nowrap; }
+  .fpd td { padding: 0 6px; height: 24px; border: 1px solid #dcdcdc; white-space: nowrap; color: #222; }
+  table.fpt { width: 100%; }
+  table.fpt th:first-child, table.fpt td:first-child { width: 4px; padding: 0 3px; }
+  table.fpdag { width: 614px; margin-left: 6px; }
+  table.fpdag th:nth-child(1), table.fpdag th:nth-child(2) { width: 160px; }
 </style>
 </head>
 <body>
@@ -609,7 +636,7 @@
             </tr>
             <tr style="height:47px;background:#fafafa">
               <td class="ic"><svg class="chv" width="10" height="7"><use href="#i-cd"/></svg></td><td></td><td></td><td>691112223298</td><td>2026-04-13</td>
-              <td class="ic"><svg width="13" height="9"><use href="#i-eye"/></svg></td><td class="ic"><svg width="14" height="13"><use href="#i-ed"/></svg></td>
+              <td class="ic eyeb" id="lefiEye" title="Visa"><svg width="13" height="9"><use href="#i-eye"/></svg></td><td class="ic"><svg width="14" height="13"><use href="#i-ed"/></svg></td>
               <td>Lefi</td><td></td><td></td><td></td><td></td><td></td><td>Extraherad</td><td></td><td></td>
               <td class="ic"><svg width="22" height="22"><use href="#i-dots"/></svg></td>
             </tr>
@@ -1194,6 +1221,72 @@
     <div class="btn-outline" style="left:1351px;top:17px;width:141px;height:28px;border-width:1px;font-size:12px;line-height:26px">Spara</div>
     <div class="a" style="left:1507px;top:17px;width:141px;height:28px;background:#1f6dd6;color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:28px">OK</div>
   </div>
+  <!-- ===== Lefi-popup ===== -->
+  <div id="lefiOv">
+    <div class="lmod" role="dialog" aria-label="Lefi">
+      <div class="lmod-h">Lefi<span class="lmod-x" id="lefiX" title="Stäng">&times;</span></div>
+      <div class="lmod-b">
+      <div class="doc">
+      <div class="meta">
+        <div>Personnummer:<span>199503152398</span></div>
+        <div>ID:<span>691112223298</span></div>
+        <div>Inskickat:<span>2026-04-13</span></div>
+      </div>
+      <h4>Lefi</h4>
+      <div class="lrow"><div>ÖHB-tid</div><div>Sjukpenning</div><div>2022-02</div><div>120</div><div>9 600,00 kr</div><div>168</div></div>
+      <div class="fpb">
+        <div class="fpb-t">Beslut 1: 2022-05-02 - 2022-05-06</div>
+        <div class="fpg"><div><b>Fattades</b>20220420</div><div><b>Definitiv</b>Ja</div><div><b>Period</b>2022-05-02 -<br>2022-05-06</div><div><b>Omfattning</b>1/1</div><div><b>Dagar</b>5</div><div><b>Ersättning</b>Föräldrapenning</div></div>
+        <div class="fpu">
+          <div class="fpu-h">Utbetalning 1</div>
+          <div class="fpg"><div><b>Typ</b>Dagersättning</div><div><b>Period</b>2022-05-02 -<br>2022-05-06</div><div><b>Avdrag</b></div><div><b>Utbetalning(Brutto)</b>3 200</div><div><b>Skatt</b></div><div><b>Netto</b></div></div>
+          <div class="fpd-h">Detaljer</div>
+          <div class="fpd">
+            <table class="fpt"><tr><th></th><th>Typ</th><th>Period</th><th>Omfattning</th><th>Utbetalning(Brutto)</th><th>Dgr/Tim</th><th>(Ej extraherad)</th></tr>
+              <tr><td></td><td>Föräldrapenning</td><td>2022-05-02 - 2022-05-06</td><td>100/100</td><td>3 200</td><td>5/0</td><td></td></tr></table>
+            <table class="fpdag"><tr><th>Dag</th><th>Beskrivning</th><th>Bruttobelopp</th></tr><tr><td>20220506</td><td>Sjukpenningnivå</td><td>640</td></tr><tr><td>20220505</td><td>Sjukpenningnivå</td><td>640</td></tr><tr><td>20220504</td><td>Sjukpenningnivå</td><td>640</td></tr><tr><td>20220503</td><td>Sjukpenningnivå</td><td>640</td></tr><tr><td>20220502</td><td>Sjukpenningnivå</td><td>640</td></tr></table>
+          </div>
+        </div>
+      </div>
+      <div class="lrow"><div>Jämställd tid</div><div>Tillfällig föräldrapenning</div><div>2022-09</div><div>16</div><div>1 480,00 kr</div><div>112</div></div>
+      <div class="lrow"><div>ÖHB-tid</div><div>Sjukpenning</div><div>2023-03</div><div>88</div><div>7 200,00 kr</div><div>124</div></div>
+      <div class="lrow"><div>Jämställd tid</div><div>Tillfällig föräldrapenning</div><div>2023-11</div><div>24</div><div>2 220,00 kr</div><div>124</div></div>
+      <div class="fpb">
+        <div class="fpb-t">Beslut 2: 2024-06-03 - 2024-06-21</div>
+        <div class="fpg"><div><b>Fattades</b>20240522</div><div><b>Definitiv</b>Ja</div><div><b>Period</b>2024-06-03 -<br>2024-06-21</div><div><b>Omfattning</b>1/1</div><div><b>Dagar</b>19</div><div><b>Ersättning</b>Föräldrapenning</div></div>
+        <div class="fpu">
+          <div class="fpu-h">Utbetalning 1</div>
+          <div class="fpg"><div><b>Typ</b>Dagersättning</div><div><b>Period</b>2024-06-03 -<br>2024-06-21</div><div><b>Avdrag</b></div><div><b>Utbetalning(Brutto)</b>14 800</div><div><b>Skatt</b></div><div><b>Netto</b></div></div>
+          <div class="fpd-h">Detaljer</div>
+          <div class="fpd">
+            <table class="fpt"><tr><th></th><th>Typ</th><th>Period</th><th>Omfattning</th><th>Utbetalning(Brutto)</th><th>Dgr/Tim</th><th>(Ej extraherad)</th></tr>
+              <tr><td></td><td>Föräldrapenning</td><td>2024-06-03 - 2024-06-21</td><td>100/100</td><td>14 800</td><td>19/0</td><td></td></tr></table>
+            <table class="fpdag"><tr><th>Dag</th><th>Beskrivning</th><th>Bruttobelopp</th></tr><tr><td>20240621</td><td>Grundnivå</td><td>250</td></tr><tr><td>20240620</td><td>Grundnivå</td><td>250</td></tr><tr><td>20240619</td><td>Grundnivå</td><td>250</td></tr><tr><td>20240618</td><td>Grundnivå</td><td>250</td></tr><tr><td>20240617</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240616</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240615</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240614</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240613</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240612</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240611</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240610</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240609</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240608</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240607</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240606</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240605</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240604</td><td>Sjukpenningnivå</td><td>920</td></tr><tr><td>20240603</td><td>Sjukpenningnivå</td><td>920</td></tr></table>
+          </div>
+        </div>
+      </div>
+      <div class="lrow"><div>ÖHB-tid</div><div>Sjukpenning</div><div>2025-02</div><div>24</div><div>2 220,00 kr</div><div>124</div></div>
+      <div class="lrow"><div>ÖHB-tid</div><div>Sjukpenning</div><div>2025-03</div><div>48</div><div>4 440,00 kr</div><div>112</div></div>
+      <div class="lrow"><div>Jämställd tid</div><div>Tillfällig föräldrapenning</div><div>2025-08</div><div>8</div><div>740,00 kr</div><div>168</div></div>
+      <div class="fpb">
+        <div class="fpb-t">Beslut 3: 2026-01-05 - 2026-01-25</div>
+        <div class="fpg"><div><b>Fattades</b>20251218</div><div><b>Definitiv</b>Ja</div><div><b>Period</b>2026-01-05 -<br>2026-01-25</div><div><b>Omfattning</b>1/1</div><div><b>Dagar</b>21</div><div><b>Ersättning</b>Föräldrapenning</div></div>
+        <div class="fpu">
+          <div class="fpu-h">Utbetalning 1</div>
+          <div class="fpg"><div><b>Typ</b>Dagersättning</div><div><b>Period</b>2026-01-05 -<br>2026-01-25</div><div><b>Avdrag</b></div><div><b>Utbetalning(Brutto)</b>16 200</div><div><b>Skatt</b></div><div><b>Netto</b></div></div>
+          <div class="fpd-h">Detaljer</div>
+          <div class="fpd">
+            <table class="fpt"><tr><th></th><th>Typ</th><th>Period</th><th>Omfattning</th><th>Utbetalning(Brutto)</th><th>Dgr/Tim</th><th>(Ej extraherad)</th></tr>
+              <tr><td></td><td>Föräldrapenning</td><td>2026-01-05 - 2026-01-25</td><td>100/100</td><td>16 200</td><td>21/0</td><td></td></tr></table>
+            <table class="fpdag"><tr><th>Dag</th><th>Beskrivning</th><th>Bruttobelopp</th></tr><tr><td>20260125</td><td>Grundnivå</td><td>250</td></tr><tr><td>20260124</td><td>Grundnivå</td><td>250</td></tr><tr><td>20260123</td><td>Grundnivå</td><td>250</td></tr><tr><td>20260122</td><td>Grundnivå</td><td>250</td></tr><tr><td>20260121</td><td>Grundnivå</td><td>250</td></tr><tr><td>20260120</td><td>Grundnivå</td><td>250</td></tr><tr><td>20260119</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260118</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260117</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260116</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260115</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260114</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260113</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260112</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260111</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260110</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260109</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260108</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260107</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260106</td><td>Sjukpenningnivå</td><td>980</td></tr><tr><td>20260105</td><td>Sjukpenningnivå</td><td>980</td></tr></table>
+          </div>
+        </div>
+      </div>
+      <div class="lrow"><div>Jämställd tid</div><div>Tillfällig föräldrapenning</div><div>2026-04</div><div>32</div><div>2 960,00 kr</div><div>124</div></div>
+      </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1283,6 +1376,12 @@
       det.classList.toggle('open');
     });
   });
+
+  var lefiOv = document.getElementById('lefiOv');
+  document.getElementById('lefiEye').addEventListener('click', function (e) { e.stopPropagation(); lefiOv.classList.add('open'); lefiOv.querySelector('.lmod-b').scrollTop = 0; });
+  document.getElementById('lefiX').addEventListener('click', function () { lefiOv.classList.remove('open'); });
+  lefiOv.addEventListener('click', function (e) { if (e.target === lefiOv) lefiOv.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lefiOv.classList.remove('open'); });
 
   if (location.hash === '#v2') show(2);
   if (location.hash === '#v3') show(3);
