@@ -331,10 +331,18 @@
   .xw-g::-webkit-scrollbar { width: 12px; height: 12px; } .xw-g::-webkit-scrollbar-thumb { background: #8a8a8a; border-radius: 6px; border: 3px solid #fff; }
   table.xs { border-collapse: collapse; table-layout: fixed; font-family: Arial, sans-serif; font-size: 12px; color: #000; }
   table.xs td, table.xs th { height: 16px; line-height: 16px; padding: 0 3px; border: 1px solid #e1e1e1; white-space: nowrap; overflow: hidden; }
-  table.xs thead th { position: sticky; top: 0; z-index: 1; height: 18px; background: #f3f3f3; font-weight: 400; text-align: center; color: #333; border-color: #d4d4d4; }
-  table.xs th.rn { position: sticky; left: 0; background: #f3f3f3; font-weight: 400; text-align: center; color: #333; border-color: #d4d4d4; z-index: 1; }
-  table.xs thead th.rn { z-index: 2; }
-  table.xs thead th.sel { background: #d2d2d2; color: #0f6b3a; border-bottom: 2px solid #217346; }
+  table.xs thead th { position: sticky; top: 0; z-index: 3; height: 18px; background: #f3f3f3; font-weight: 400; text-align: center; color: #333; border-color: #d4d4d4; }
+  table.xs th.rn { position: sticky; left: 0; background: #f3f3f3; font-weight: 400; text-align: center; color: #333; border-color: #d4d4d4; z-index: 2; }
+  table.xs thead th.rn { z-index: 4; }
+  table.xs thead th.sel { background: #d2d2d2; color: #0f6b3a; box-shadow: inset 0 -2px #217346; }
+  table.xs th.rn.sel { background: #d2d2d2; color: #0f6b3a; box-shadow: inset -2px 0 #217346; }
+  /* Excel-lik cellmarkering: ingen textmarkering, så radnummer kommer aldrig med */
+  .xw-g { outline: none; }
+  table.xs { user-select: none; -webkit-user-select: none; cursor: cell; }
+  table.xs th { cursor: default; }
+  table.xs td.s { background-image: linear-gradient(rgba(0,0,0,.13), rgba(0,0,0,.13)); }
+  #xlBox { position: absolute; display: none; border: 2px solid #217346; box-sizing: border-box; pointer-events: none; z-index: 1; }
+  #xlBox::after { content: ''; position: absolute; right: -5px; bottom: -5px; width: 7px; height: 7px; background: #217346; border: 1px solid #fff; }
   table.xs tr.hd td { background: #9bc2e6; font-weight: 700; position: relative; padding-right: 18px; text-align: left !important; }
   table.xs tr.hd td::after { content: ''; position: absolute; right: 2px; top: 1px; width: 13px; height: 13px; box-sizing: border-box; border: 1px solid #a6a6a6; background: #fff; }
   table.xs tr.hd td::before { content: ''; position: absolute; right: 6px; top: 6px; border: 3px solid transparent; border-top: 4px solid #444; z-index: 1; }
@@ -1332,7 +1340,7 @@
         <div class="gb" style="left:918px">&#128488; Kommentarer</div><div class="gb" style="left:1031px">&#8679; Delning &#8964;</div>
       </div>
       <div class="xw-f"><div class="nb" id="xlNb">H52</div><span style="color:#888">&#8942;</span><div class="fx"><span>&#10005;</span><span>&#10003;</span><i>fx</i></div><div class="fb"></div></div>
-      <div class="xw-g" id="xlG"></div>
+      <div class="xw-g" id="xlG" tabindex="0"></div>
       <div class="xw-s">
         <span class="ar">&lsaquo; &nbsp; &rsaquo;</span>
         <span style="width:20px"></span>
@@ -1635,13 +1643,85 @@
       ] }
   ];
   var xlOv = document.getElementById('xlOv'), xlG = document.getElementById('xlG');
+  var XL_ROWS = 60, xlCur, xlT, xlA, xlF, xlDrag = null;
+  function xlCell(r, c) { return xlT.tBodies[0].rows[r - 1].cells[c + 1]; }
+  // Markera området mellan aktiv cell a och f (rad 1-baserad, kolumn 0-baserad) som i Excel
+  function xlSel(a, f) {
+    var n = xlCur.w.length;
+    xlA = [Math.max(1, Math.min(XL_ROWS, a[0])), Math.max(0, Math.min(n - 1, a[1]))];
+    xlF = [Math.max(1, Math.min(XL_ROWS, f[0])), Math.max(0, Math.min(n - 1, f[1]))];
+    var r1 = Math.min(xlA[0], xlF[0]), r2 = Math.max(xlA[0], xlF[0]), c1 = Math.min(xlA[1], xlF[1]), c2 = Math.max(xlA[1], xlF[1]);
+    var multi = r1 !== r2 || c1 !== c2;
+    xlT.querySelectorAll('.s, .sel').forEach(function (x) { x.classList.remove('s', 'sel'); });
+    for (var c = c1; c <= c2; c++) xlT.tHead.rows[0].cells[c + 1].classList.add('sel');
+    for (var r = r1; r <= r2; r++) {
+      xlT.tBodies[0].rows[r - 1].cells[0].classList.add('sel');
+      if (multi) for (c = c1; c <= c2; c++) if (r !== xlA[0] || c !== xlA[1]) xlCell(r, c).classList.add('s');
+    }
+    var g = xlG.getBoundingClientRect(), p = xlCell(r1, c1).getBoundingClientRect(), q = xlCell(r2, c2).getBoundingClientRect(), b = document.getElementById('xlBox');
+    b.style.cssText = 'display:block;left:' + (p.left - g.left + xlG.scrollLeft - 1) + 'px;top:' + (p.top - g.top + xlG.scrollTop - 1) + 'px;width:' + (q.right - p.left + 1) + 'px;height:' + (q.bottom - p.top + 1) + 'px';
+    document.getElementById('xlNb').textContent = String.fromCharCode(65 + xlA[1]) + xlA[0];
+  }
+  function xlHit(el) {
+    var cell = el && el.closest && el.closest('#xlG td, #xlG th');
+    if (!cell) return null;
+    var tr = cell.parentNode, c = cell.cellIndex - 1;
+    if (tr.parentNode.tagName === 'THEAD') return { t: c < 0 ? 'all' : 'col', r: 1, c: Math.max(c, 0) };
+    return { t: c < 0 ? 'row' : 'cell', r: tr.sectionRowIndex + 1, c: Math.max(c, 0) };
+  }
+  function xlApply(mode, h, ext) {
+    var last = XL_ROWS, n = xlCur.w.length - 1;
+    if (mode === 'all') return xlSel([1, 0], [last, n]);
+    if (mode === 'col') return xlSel(ext ? [1, xlA[1]] : [1, h.c], [last, h.c]);
+    if (mode === 'row') return xlSel(ext ? [xlA[0], 0] : [h.r, 0], [h.r, n]);
+    xlSel(ext ? xlA : [h.r, h.c], [h.r, h.c]);
+  }
+  xlG.addEventListener('mousedown', function (e) {
+    var h = xlHit(e.target);
+    if (!h || e.button !== 0) return;
+    e.preventDefault(); xlG.focus();
+    xlDrag = h.t;
+    xlApply(h.t, h, e.shiftKey);
+  });
+  document.addEventListener('mousemove', function (e) {
+    if (!xlDrag) return;
+    var h = xlHit(document.elementFromPoint(e.clientX, e.clientY));
+    if (!h) return;
+    if (xlDrag === 'col') xlSel([1, xlA[1]], [XL_ROWS, h.c]);
+    else if (xlDrag === 'row') xlSel([xlA[0], 0], [h.r, xlCur.w.length - 1]);
+    else if (xlDrag === 'cell') xlSel(xlA, [h.r, h.c]);
+  });
+  document.addEventListener('mouseup', function () { xlDrag = null; });
+  xlG.addEventListener('keydown', function (e) {
+    var d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (d) {
+      e.preventDefault();
+      if (e.shiftKey) xlSel(xlA, [xlF[0] + d[0], xlF[1] + d[1]]);
+      else { var t = [xlA[0] + d[0], xlA[1] + d[1]]; xlSel(t, t); }
+      xlCell(xlF[0], xlF[1]).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      if (xlCur.hd.length) xlSel([1, 0], [xlCur.rows.length + 1, xlCur.hd.length - 1]); else xlApply('all');
+    }
+  });
+  // Ctrl+C: bara cellvärden, tabbseparerade (inga radnummer eller kolumnbokstäver)
+  xlG.addEventListener('copy', function (e) {
+    var r1 = Math.min(xlA[0], xlF[0]), r2 = Math.max(xlA[0], xlF[0]), c1 = Math.min(xlA[1], xlF[1]), c2 = Math.max(xlA[1], xlF[1]), out = [];
+    for (var r = r1; r <= r2; r++) {
+      var line = [];
+      for (var c = c1; c <= c2; c++) line.push(xlCell(r, c).textContent);
+      out.push(line.join('\t'));
+    }
+    e.clipboardData.setData('text/plain', out.join('\r\n') + '\r\n');
+    e.preventDefault(); e.stopPropagation();
+  });
   function xlSheet(i) {
     var s = XL[i], n = s.w.length, h = '<table class="xs"><colgroup><col style="width:30px">';
     s.w.forEach(function (w) { h += '<col style="width:' + w + 'px">'; });
     h += '</colgroup><thead><tr><th class="rn"></th>';
-    for (var c = 0; c < n; c++) h += '<th' + (c === s.sel ? ' class="sel"' : '') + '>' + String.fromCharCode(65 + c) + '</th>';
+    for (var c = 0; c < n; c++) h += '<th>' + String.fromCharCode(65 + c) + '</th>';
     h += '</tr></thead><tbody>';
-    for (var r = 1; r <= 40; r++) {
+    for (var r = 1; r <= XL_ROWS; r++) {
       var d = r === 1 ? s.hd : s.rows[r - 2], cls = r === 1 && s.hd.length ? 'hd' : (d ? (s.band[r - 2] ? 'bd' : 'bw') : '');
       h += '<tr class="' + cls + '"><th class="rn">' + r + '</th>';
       for (c = 0; c < n; c++) {
@@ -1650,14 +1730,16 @@
       }
       h += '</tr>';
     }
-    xlG.innerHTML = h + '</tbody></table>';
+    xlG.innerHTML = h + '</tbody></table><div id="xlBox"></div>';
+    xlCur = s; xlT = xlG.firstChild;
+    var a = [+s.nb.slice(1), s.nb.charCodeAt(0) - 65];
+    xlSel(a, a);
     xlG.scrollTop = 0; xlG.scrollLeft = 0;
-    document.getElementById('xlNb').textContent = s.nb;
     xlOv.querySelectorAll('.xtab').forEach(function (t) { t.classList.toggle('on', +t.dataset.s === i); });
   }
-  xlOv.querySelectorAll('.xtab').forEach(function (t) { t.addEventListener('click', function () { xlSheet(+t.dataset.s); }); });
+  xlOv.querySelectorAll('.xtab').forEach(function (t) { t.addEventListener('click', function () { xlSheet(+t.dataset.s); xlG.focus(); }); });
   ['xlOpen', 'xlOpenIc'].forEach(function (id) {
-    document.getElementById(id).addEventListener('click', function (e) { e.stopPropagation(); xlSheet(0); xlOv.classList.add('open'); });
+    document.getElementById(id).addEventListener('click', function (e) { e.stopPropagation(); xlOv.classList.add('open'); xlSheet(0); xlG.focus(); });
   });
   document.getElementById('xlX').addEventListener('click', function () { xlOv.classList.remove('open'); });
 
